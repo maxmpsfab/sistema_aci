@@ -95,7 +95,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       data.holidays,
       data.taskInstances
     );
-    const manual = data.taskInstances.filter((t) => !t.template_id);
+    const manual = data.taskInstances.filter(
+      (t) => !t.template_id && t.status !== "cancelada"
+    );
     const merged = [...monthly, ...manual];
     const inSevenDays = new Date(now.getTime() + 7 * 86400000).toISOString().slice(0, 10);
 

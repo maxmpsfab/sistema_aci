@@ -301,7 +301,9 @@ export function generateMonthlyObligations(
             (inst) => inst.template_id === tpl.id && inst.period_key === wkKey
           );
           if (existing) {
-            generated.push(existing);
+            if (existing.status !== "cancelada") {
+              generated.push(existing);
+            }
           } else {
             generated.push({
               id: -(tpl.id * 100 + week + 1),
@@ -335,7 +337,9 @@ export function generateMonthlyObligations(
     );
 
     if (existing) {
-      generated.push(existing);
+      if (existing.status !== "cancelada") {
+        generated.push(existing);
+      }
     } else {
       generated.push({
         id: -tpl.id,

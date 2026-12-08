@@ -51,9 +51,11 @@ interface SaciContextValue {
   toggleTaskComplete: (task: TaskInstance, evidenceRef?: string) => Promise<void>;
   updateTaskStatus: (task: TaskInstance, status: TaskStatus, evidenceRef?: string) => Promise<void>;
   createManualTask: (input: Omit<TaskInstance, "id" | "organization_id">) => Promise<void>;
+  saveTaskInstance: (task: TaskInstance, patch: Partial<TaskInstance>) => Promise<void>;
   deleteTaskInstance: (id: number) => Promise<void>;
   upsertTaskTemplate: (
-    input: Partial<TaskTemplate> & Pick<TaskTemplate, "title" | "kind" | "recurrence_type" | "priority">
+    input: Partial<TaskTemplate> & Pick<TaskTemplate, "title" | "kind" | "recurrence_type" | "priority">,
+    options?: { syncInstanceId?: number }
   ) => Promise<void>;
   deleteTaskTemplate: (id: number) => Promise<void>;
   // Base Normativa
@@ -393,7 +395,17 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
       const completedAt = nextStatus === "concluida" ? nowISO : null;
 
       if (!configured) {
-        if (task.id < 0) {
+        const existingByKey =
+          task.id < 0 && task.template_id && task.period_key
+            ? data.taskInstances.find(
+                (t) =>
+                  t.template_id === task.template_id &&
+                  t.period_key === task.period_key
+              )
+            : undefined;
+        const targetId = existingByKey ? existingByKey.id : task.id;
+
+        if (targetId < 0) {
           const newId =
             Math.max(0, ...data.taskInstances.map((t) => t.id)) + 1;
           const created: TaskInstance = {
@@ -412,7 +424,7 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
           persistDemo({
             ...data,
             taskInstances: data.taskInstances.map((t) =>
-              t.id === task.id
+              t.id === targetId
                 ? {
                     ...t,
                     status: nextStatus,
@@ -427,7 +439,20 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
       }
 
       const supabase = createClient();
-      if (task.id < 0) {
+      let existingRowId = task.id > 0 ? task.id : null;
+      if (existingRowId === null && task.template_id && task.period_key) {
+        const { data: existingRow, error: lookupErr } = await supabase
+          .from("task_instances")
+          .select("id")
+          .eq("organization_id", data.organization.id)
+          .eq("template_id", task.template_id)
+          .eq("period_key", task.period_key)
+          .maybeSingle();
+        if (lookupErr) throw lookupErr;
+        existingRowId = existingRow?.id ?? null;
+      }
+
+      if (existingRowId === null) {
         const { error: err } = await supabase.from("task_instances").insert({
           organization_id: data.organization.id,
           template_id: task.template_id ?? null,
@@ -459,7 +484,7 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
             completed_at: completedAt,
             completed_by: nextStatus === "concluida" ? data.profile.id : null,
           })
-          .eq("id", task.id);
+          .eq("id", existingRowId);
         if (err) throw err;
       }
       await loadData();
@@ -500,6 +525,121 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
     [configured, data, loadData, persistDemo]
   );
 
+  const saveTaskInstance = useCallback(
+    async (task: TaskInstance, patch: Partial<TaskInstance>) => {
+      if (!data) return;
+      const merged: TaskInstance = { ...task, ...patch };
+      const completedAt =
+        merged.status === "concluida"
+          ? merged.completed_at ?? new Date().toISOString()
+          : null;
+
+      if (!configured) {
+        const existingByKey =
+          task.id < 0 && merged.template_id && merged.period_key
+            ? data.taskInstances.find(
+                (t) =>
+                  t.template_id === merged.template_id &&
+                  t.period_key === merged.period_key
+              )
+            : undefined;
+        const targetId = existingByKey ? existingByKey.id : task.id;
+
+        if (targetId < 0) {
+          const newId = Math.max(0, ...data.taskInstances.map((t) => t.id)) + 1;
+          const created: TaskInstance = {
+            ...merged,
+            id: newId,
+            organization_id: data.organization.id,
+            completed_at: completedAt,
+          };
+          persistDemo({
+            ...data,
+            taskInstances: [...data.taskInstances, created],
+          });
+        } else {
+          persistDemo({
+            ...data,
+            taskInstances: data.taskInstances.map((t) =>
+              t.id === targetId
+                ? { ...merged, id: targetId, completed_at: completedAt }
+                : t
+            ),
+          });
+        }
+        return;
+      }
+
+      const supabase = createClient();
+      let existingRowId = task.id > 0 ? task.id : null;
+      if (existingRowId === null && merged.template_id && merged.period_key) {
+        const { data: existingRow, error: lookupErr } = await supabase
+          .from("task_instances")
+          .select("id")
+          .eq("organization_id", data.organization.id)
+          .eq("template_id", merged.template_id)
+          .eq("period_key", merged.period_key)
+          .maybeSingle();
+        if (lookupErr) throw lookupErr;
+        existingRowId = existingRow?.id ?? null;
+      }
+
+      if (existingRowId === null) {
+        const { error: err } = await supabase.from("task_instances").insert({
+          organization_id: data.organization.id,
+          template_id: merged.template_id ?? null,
+          title: merged.title,
+          description: merged.description ?? null,
+          kind: merged.kind,
+          system_name: merged.system_name ?? null,
+          due_date: merged.due_date,
+          start_date: merged.start_date ?? null,
+          period_key: merged.period_key ?? null,
+          status: merged.status,
+          priority: merged.priority,
+          sector_sigla: merged.sector_sigla ?? null,
+          destination: merged.destination ?? null,
+          subject_id: merged.subject_id ?? null,
+          legislation_id: merged.legislation_id ?? null,
+          article_reference: merged.article_reference ?? null,
+          evidence_ref: merged.evidence_ref ?? null,
+          notes: merged.notes ?? null,
+          completed_at: completedAt,
+          completed_by:
+            merged.status === "concluida" ? data.profile.id : null,
+        });
+        if (err) throw err;
+      } else {
+        const { error: err } = await supabase
+          .from("task_instances")
+          .update({
+            title: merged.title,
+            description: merged.description ?? null,
+            kind: merged.kind,
+            system_name: merged.system_name ?? null,
+            due_date: merged.due_date,
+            start_date: merged.start_date ?? null,
+            status: merged.status,
+            priority: merged.priority,
+            sector_sigla: merged.sector_sigla ?? null,
+            destination: merged.destination ?? null,
+            subject_id: merged.subject_id ?? null,
+            legislation_id: merged.legislation_id ?? null,
+            article_reference: merged.article_reference ?? null,
+            evidence_ref: merged.evidence_ref ?? null,
+            notes: merged.notes ?? null,
+            completed_at: completedAt,
+            completed_by:
+              merged.status === "concluida" ? data.profile.id : null,
+          })
+          .eq("id", existingRowId);
+        if (err) throw err;
+      }
+      await loadData();
+    },
+    [configured, data, loadData, persistDemo]
+  );
+
   const deleteTaskInstance = useCallback(
     async (id: number) => {
       if (!data || id < 0) return;
@@ -520,52 +660,121 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
 
   const upsertTaskTemplate = useCallback(
     async (
-      input: Partial<TaskTemplate> & Pick<TaskTemplate, "title" | "kind" | "recurrence_type" | "priority">
+      input: Partial<TaskTemplate> & Pick<TaskTemplate, "title" | "kind" | "recurrence_type" | "priority">,
+      options?: { syncInstanceId?: number }
     ) => {
       if (!data) return;
+
+      const buildSyncedTitle = (periodKey?: string | null) => {
+        if (input.recurrence_type === "weekly" && periodKey) {
+          const match = /-w(\d+)-tpl-/.exec(periodKey);
+          if (match && !/\(Sem\.\s*\d+\)\s*$/.test(input.title)) {
+            return `${input.title} (Sem. ${match[1]})`;
+          }
+        }
+        return input.title;
+      };
+
+      const editableTemplatePayload = {
+        title: input.title,
+        description: input.description ?? null,
+        kind: input.kind,
+        system_name: input.system_name ?? null,
+        recurrence_type: input.recurrence_type,
+        day_value: input.day_value ?? null,
+        months_filter: input.months_filter ?? null,
+        window_end_day: input.window_end_day ?? null,
+        sector_sigla: input.sector_sigla ?? null,
+        destination: input.destination ?? null,
+        priority: input.priority,
+        subject_id: input.subject_id ?? null,
+        legislation_id: input.legislation_id ?? null,
+        article_reference: input.article_reference ?? null,
+        procedure_code: input.procedure_code ?? null,
+        active: input.active ?? true,
+      };
+
       if (!configured) {
         if (input.id) {
+          const nextTemplates = data.taskTemplates.map((t) =>
+            t.id === input.id ? { ...t, ...editableTemplatePayload } : t
+          );
+          const syncId = options?.syncInstanceId;
+          const nextInstances =
+            syncId && syncId > 0
+              ? data.taskInstances.map((ti) =>
+                  ti.id === syncId
+                    ? {
+                        ...ti,
+                        title: buildSyncedTitle(ti.period_key),
+                        description: editableTemplatePayload.description,
+                        system_name: editableTemplatePayload.system_name,
+                        sector_sigla: editableTemplatePayload.sector_sigla,
+                        destination: editableTemplatePayload.destination,
+                        priority: editableTemplatePayload.priority,
+                        subject_id: editableTemplatePayload.subject_id,
+                        legislation_id: editableTemplatePayload.legislation_id,
+                        article_reference: editableTemplatePayload.article_reference,
+                      }
+                    : ti
+                )
+              : data.taskInstances;
           persistDemo({
             ...data,
-            taskTemplates: data.taskTemplates.map((t) =>
-              t.id === input.id ? { ...t, ...input } : t
-            ),
+            taskTemplates: nextTemplates,
+            taskInstances: nextInstances,
           });
         } else {
           const newId = Math.max(0, ...data.taskTemplates.map((t) => t.id)) + 1;
           const created: TaskTemplate = {
             id: newId,
             organization_id: data.organization.id,
-            title: input.title,
-            description: input.description ?? null,
-            kind: input.kind,
-            system_name: input.system_name ?? null,
-            recurrence_type: input.recurrence_type,
-            day_value: input.day_value ?? null,
-            months_filter: input.months_filter ?? null,
-            window_end_day: input.window_end_day ?? null,
-            sector_sigla: input.sector_sigla ?? null,
-            destination: input.destination ?? null,
-            priority: input.priority,
-            subject_id: input.subject_id ?? null,
-            legislation_id: input.legislation_id ?? null,
-            article_reference: input.article_reference ?? null,
-            procedure_code: input.procedure_code ?? null,
-            active: input.active ?? true,
+            ...editableTemplatePayload,
           };
           persistDemo({ ...data, taskTemplates: [...data.taskTemplates, created] });
         }
         return;
       }
+
       const supabase = createClient();
       if (input.id) {
-        const { id, ...rest } = input;
-        const { error: err } = await supabase.from("task_templates").update(rest).eq("id", id);
+        const { error: err } = await supabase
+          .from("task_templates")
+          .update(editableTemplatePayload)
+          .eq("id", input.id);
         if (err) throw err;
+
+        if (options?.syncInstanceId && options.syncInstanceId > 0) {
+          const { data: targetInst, error: instFetchErr } = await supabase
+            .from("task_instances")
+            .select("period_key")
+            .eq("id", options.syncInstanceId)
+            .maybeSingle();
+          if (instFetchErr) throw instFetchErr;
+
+          const { error: instErr } = await supabase
+            .from("task_instances")
+            .update({
+              title: buildSyncedTitle(targetInst?.period_key),
+              description: editableTemplatePayload.description,
+              system_name: editableTemplatePayload.system_name,
+              sector_sigla: editableTemplatePayload.sector_sigla,
+              destination: editableTemplatePayload.destination,
+              priority: editableTemplatePayload.priority,
+              subject_id: editableTemplatePayload.subject_id,
+              legislation_id: editableTemplatePayload.legislation_id,
+              article_reference: editableTemplatePayload.article_reference,
+            })
+            .eq("id", options.syncInstanceId);
+          if (instErr) throw instErr;
+        }
       } else {
         const { error: err } = await supabase
           .from("task_templates")
-          .insert({ ...input, organization_id: data.organization.id });
+          .insert({
+            ...editableTemplatePayload,
+            organization_id: data.organization.id,
+          });
         if (err) throw err;
       }
       await loadData();
@@ -580,10 +789,16 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
         persistDemo({
           ...data,
           taskTemplates: data.taskTemplates.filter((t) => t.id !== id),
+          taskInstances: data.taskInstances.filter((ti) => ti.template_id !== id),
         });
         return;
       }
       const supabase = createClient();
+      const { error: instErr } = await supabase
+        .from("task_instances")
+        .delete()
+        .eq("template_id", id);
+      if (instErr) throw instErr;
       const { error: err } = await supabase.from("task_templates").delete().eq("id", id);
       if (err) throw err;
       await loadData();
@@ -1103,18 +1318,30 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
         }
         return;
       }
+      const editablePayload = {
+        process_type: input.process_type,
+        title: input.title,
+        reference_code: input.reference_code ?? null,
+        sector_sigla: input.sector_sigla ?? null,
+        responsible_name: input.responsible_name ?? null,
+        status: input.status,
+        start_date: input.start_date ?? null,
+        due_date: input.due_date ?? null,
+        duration_days: input.duration_days ?? null,
+        steps_json: input.steps_json ?? [],
+        notes: input.notes ?? null,
+      };
       const supabase = createClient();
       if (input.id) {
-        const { id, ...rest } = input;
         const { error: err } = await supabase
           .from("special_processes")
-          .update(rest)
-          .eq("id", id);
+          .update(editablePayload)
+          .eq("id", input.id);
         if (err) throw err;
       } else {
         const { error: err } = await supabase
           .from("special_processes")
-          .insert({ ...input, organization_id: data.organization.id });
+          .insert({ ...editablePayload, organization_id: data.organization.id });
         if (err) throw err;
       }
       await loadData();
@@ -1603,6 +1830,7 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
         toggleTaskComplete,
         updateTaskStatus,
         createManualTask,
+        saveTaskInstance,
         deleteTaskInstance,
         upsertTaskTemplate,
         deleteTaskTemplate,

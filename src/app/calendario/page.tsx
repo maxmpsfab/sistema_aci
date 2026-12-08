@@ -49,6 +49,7 @@ export default function CalendarioPage() {
     const manual = data.taskInstances.filter(
       (t) =>
         !t.template_id &&
+        t.status !== "cancelada" &&
         t.due_date.startsWith(`${year}-${String(month).padStart(2, "0")}`)
     );
 

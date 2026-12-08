@@ -126,4 +126,106 @@ assert.ok(
   "Busca por legislacao '179-1' deve retornar assuntos vinculados"
 );
 
+// 5. Instancia recorrente com status 'cancelada' deve ser omitida no mes correspondente
+const firstTpl = ipev.taskTemplates.find(
+  (t) => t.active && t.kind === "obrigacao_recorrente" && t.recurrence_type === "monthly_business_day"
+);
+assert.ok(firstTpl, "Template mensal recorrente deve existir");
+const cancelledInst = {
+  id: 9999,
+  organization_id: 1,
+  template_id: firstTpl.id,
+  title: firstTpl.title,
+  kind: firstTpl.kind,
+  due_date: "2026-12-02",
+  period_key: `2026-12-tpl-${firstTpl.id}`,
+  status: "cancelada" as const,
+  priority: firstTpl.priority,
+};
+const decWithCancelled = generateMonthlyObligations(
+  ipev.taskTemplates,
+  2026,
+  12,
+  ipev.holidays,
+  [cancelledInst]
+);
+assert.equal(
+  decWithCancelled.some((o) => o.template_id === firstTpl.id),
+  false,
+  "Ocorrencia mensal cancelada deve ser omitida em dezembro"
+);
+const janWithoutCancelled = generateMonthlyObligations(
+  ipev.taskTemplates,
+  2027,
+  1,
+  ipev.holidays,
+  [cancelledInst]
+);
+assert.ok(
+  janWithoutCancelled.some((o) => o.template_id === firstTpl.id),
+  "Regra deve continuar gerando normalmente no mes seguinte (janeiro)"
+);
+
+// 6. Edicao pontual de instancia recorrente (mes atual) nao altera meses seguintes
+const editedInst = {
+  id: 9998,
+  organization_id: 1,
+  template_id: firstTpl.id,
+  title: `${firstTpl.title} [EDITADO]`,
+  kind: firstTpl.kind,
+  due_date: "2026-12-19",
+  period_key: `2026-12-tpl-${firstTpl.id}`,
+  status: "em_andamento" as const,
+  priority: firstTpl.priority,
+};
+const decWithEdited = generateMonthlyObligations(
+  ipev.taskTemplates,
+  2026,
+  12,
+  ipev.holidays,
+  [editedInst]
+);
+const matchedDecEdited = decWithEdited.find((o) => o.template_id === firstTpl.id);
+assert.equal(matchedDecEdited?.title, `${firstTpl.title} [EDITADO]`);
+assert.equal(matchedDecEdited?.due_date, "2026-12-19");
+
+const janAfterEdit = generateMonthlyObligations(
+  ipev.taskTemplates,
+  2027,
+  1,
+  ipev.holidays,
+  [editedInst]
+);
+const matchedJanFromTpl = janAfterEdit.find((o) => o.template_id === firstTpl.id);
+assert.equal(matchedJanFromTpl?.title, firstTpl.title);
+
+// 7. Cancelamento de apenas uma semana recorrente (Sem. 1) mantem Sem. 2, 3 e 4
+const weeklyTpl = ipev.taskTemplates.find(
+  (t) => t.active && t.recurrence_type === "weekly"
+);
+assert.ok(weeklyTpl, "Template semanal deve existir");
+const cancelledWeek1 = {
+  id: 9997,
+  organization_id: 1,
+  template_id: weeklyTpl.id,
+  title: `${weeklyTpl.title} (Sem. 1)`,
+  kind: weeklyTpl.kind,
+  due_date: "2026-12-02",
+  period_key: `2026-12-w1-tpl-${weeklyTpl.id}`,
+  status: "cancelada" as const,
+  priority: weeklyTpl.priority,
+};
+const decWeeklyFiltered = generateMonthlyObligations(
+  ipev.taskTemplates,
+  2026,
+  12,
+  ipev.holidays,
+  [cancelledWeek1]
+).filter((o) => o.template_id === weeklyTpl.id);
+assert.equal(decWeeklyFiltered.length, 3, "Cancelar Sem. 1 deve manter Sem. 2, 3 e 4");
+assert.equal(
+  decWeeklyFiltered.some((o) => o.period_key === `2026-12-w1-tpl-${weeklyTpl.id}`),
+  false
+);
+
 console.log("ALL SACI DOMAIN TESTS PASSED OK!");

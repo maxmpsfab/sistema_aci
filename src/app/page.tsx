@@ -72,7 +72,11 @@ export default function DashboardPage() {
     }
 
     const manual = data.taskInstances.filter(
-      (t) => !t.template_id && t.due_date >= startISO && t.due_date <= endISO
+      (t) =>
+        !t.template_id &&
+        t.status !== "cancelada" &&
+        t.due_date >= startISO &&
+        t.due_date <= endISO
     );
 
     const combined = [...generated, ...manual];
@@ -97,7 +101,9 @@ export default function DashboardPage() {
       data.holidays,
       data.taskInstances
     );
-    const manual = data.taskInstances.filter((t) => !t.template_id);
+    const manual = data.taskInstances.filter(
+      (t) => !t.template_id && t.status !== "cancelada"
+    );
     return [...generated, ...manual];
   }, [data, currentYear, currentMonth]);
 
@@ -140,7 +146,16 @@ export default function DashboardPage() {
         const existing = data.taskInstances.find(
           (i) => i.template_id === tpl.id && i.period_key === `${periodKey}-tpl-${tpl.id}`
         );
-        if (existing) return existing;
+        if (existing) {
+          return {
+            ...existing,
+            title: tpl.title,
+            description: tpl.description,
+            system_name: tpl.system_name,
+            sector_sigla: tpl.sector_sigla,
+            destination: tpl.destination,
+          };
+        }
         return {
           id: -tpl.id,
           organization_id: tpl.organization_id,
