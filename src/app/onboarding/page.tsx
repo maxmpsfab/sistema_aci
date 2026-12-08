@@ -28,16 +28,16 @@ export default function OnboardingPage() {
   const { refresh } = useSaci();
   const configured = isSupabaseConfigured();
 
-  const [posto, setPosto] = useState("Cap");
+  const [posto, setPosto] = useState("");
   const [nomeGuerra, setNomeGuerra] = useState("");
   const [nomeCompleto, setNomeCompleto] = useState("");
   const [mode, setMode] = useState<"join" | "create">("join");
-  const [inviteCode, setInviteCode] = useState("IPEV-ACI-2026");
+  const [inviteCode, setInviteCode] = useState("");
   const [orgSigla, setOrgSigla] = useState("");
   const [orgNome, setOrgNome] = useState("");
-  const [orgOds, setOrgOds] = useState("DCTA");
+  const [orgOds, setOrgOds] = useState("");
   const [orgCidade, setOrgCidade] = useState("");
-  const [orgUf, setOrgUf] = useState("SP");
+  const [orgUf, setOrgUf] = useState("");
   const [loadStarterPack, setLoadStarterPack] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -61,9 +61,9 @@ export default function OnboardingPage() {
         p_invite_code: mode === "join" ? inviteCode.trim().toUpperCase() : null,
         p_org_sigla: mode === "create" ? orgSigla.trim().toUpperCase() : null,
         p_org_nome: mode === "create" ? orgNome.trim() : null,
-        p_org_ods: mode === "create" ? orgOds.trim() : "DCTA",
-        p_org_cidade: mode === "create" ? orgCidade.trim() : "São José dos Campos",
-        p_org_uf: mode === "create" ? orgUf.trim().toUpperCase() : "SP",
+        p_org_ods: mode === "create" ? orgOds.trim() || "COMAER" : "COMAER",
+        p_org_cidade: mode === "create" ? orgCidade.trim() || "Não informada" : "Não informada",
+        p_org_uf: mode === "create" ? orgUf.trim().toUpperCase() || "BR" : "BR",
         p_load_starter_pack: loadStarterPack,
       });
       if (error) throw error;
@@ -105,17 +105,22 @@ export default function OnboardingPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} autoComplete="off" className="mt-6 space-y-4">
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label htmlFor="onb-posto" className="mb-1 block text-xs font-semibold text-slate-700">
                 Posto / Grad.
               </label>
               <select
+                id="onb-posto"
+                required
                 value={posto}
                 onChange={(e) => setPosto(e.target.value)}
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#1867D2] focus:outline-none"
               >
+                <option value="" disabled>
+                  Selecione...
+                </option>
                 {POSTOS.map((p) => (
                   <option key={p} value={p}>
                     {p}
@@ -124,23 +129,25 @@ export default function OnboardingPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label htmlFor="onb-nome-guerra" className="mb-1 block text-xs font-semibold text-slate-700">
                 Nome de Guerra
               </label>
               <input
+                id="onb-nome-guerra"
                 type="text"
                 required
                 value={nomeGuerra}
                 onChange={(e) => setNomeGuerra(e.target.value)}
-                placeholder="MAX"
+                placeholder="Ex: SILVA"
                 className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm uppercase focus:border-[#1867D2] focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label htmlFor="onb-nome-completo" className="mb-1 block text-xs font-semibold text-slate-700">
                 Nome Completo
               </label>
               <input
+                id="onb-nome-completo"
                 type="text"
                 value={nomeCompleto}
                 onChange={(e) => setNomeCompleto(e.target.value)}
@@ -179,14 +186,18 @@ export default function OnboardingPage() {
 
           {mode === "join" ? (
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label htmlFor="onb-invite-code" className="mb-1 block text-xs font-semibold text-slate-700">
                 Código da OM
               </label>
               <input
+                id="onb-invite-code"
+                name="saci_invite_code"
                 type="text"
                 required
+                autoComplete="off"
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
+                placeholder="Informe o código de convite da OM"
                 className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold uppercase"
               />
             </div>

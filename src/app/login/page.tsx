@@ -39,19 +39,21 @@ export default function LoginPage() {
   const configured = isSupabaseConfigured();
 
   const [tab, setTab] = useState<"login" | "signup">("login");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [posto, setPosto] = useState("Cap");
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [signupEmail, setSignupEmail] = useState("");
+  const [signupPassword, setSignupPassword] = useState("");
+  const [posto, setPosto] = useState("");
   const [nomeGuerra, setNomeGuerra] = useState("");
   const [nomeCompleto, setNomeCompleto] = useState("");
 
   const [omMode, setOmMode] = useState<"join" | "create">("join");
-  const [inviteCode, setInviteCode] = useState("IPEV-ACI-2026");
+  const [inviteCode, setInviteCode] = useState("");
   const [orgSigla, setOrgSigla] = useState("");
   const [orgNome, setOrgNome] = useState("");
-  const [orgOds, setOrgOds] = useState("DCTA");
+  const [orgOds, setOrgOds] = useState("");
   const [orgCidade, setOrgCidade] = useState("");
-  const [orgUf, setOrgUf] = useState("SP");
+  const [orgUf, setOrgUf] = useState("");
   const [loadStarterPack, setLoadStarterPack] = useState(true);
 
   const [submitting, setSubmitting] = useState(false);
@@ -72,8 +74,8 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
+        email: loginEmail.trim(),
+        password: loginPassword,
       });
       if (error) throw error;
       await refresh();
@@ -100,8 +102,8 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       const { data: signUpData, error: signUpErr } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
+        email: signupEmail.trim(),
+        password: signupPassword,
         options: {
           data: {
             posto_graduacao: posto,
@@ -126,14 +128,14 @@ export default function LoginPage() {
         p_invite_code: omMode === "join" ? inviteCode.trim().toUpperCase() : null,
         p_org_sigla: omMode === "create" ? orgSigla.trim().toUpperCase() : null,
         p_org_nome: omMode === "create" ? orgNome.trim() : null,
-        p_org_ods: omMode === "create" ? orgOds.trim() : "DCTA",
-        p_org_cidade: omMode === "create" ? orgCidade.trim() : "São José dos Campos",
-        p_org_uf: omMode === "create" ? orgUf.trim().toUpperCase() : "SP",
+        p_org_ods: omMode === "create" ? orgOds.trim() || "COMAER" : "COMAER",
+        p_org_cidade: omMode === "create" ? orgCidade.trim() || "Não informada" : "Não informada",
+        p_org_uf: omMode === "create" ? orgUf.trim().toUpperCase() || "BR" : "BR",
         p_load_starter_pack: loadStarterPack,
       });
 
       if (rpcErr) {
-        // Usuario autenticado mas onboarding falhou (ex: codigo invalido) -> redireciona para /onboarding
+        // Usuario autenticado mas onboarding falhou (ex: codigo invalido) -> exibe erro
         setErrorMsg(rpcErr.message);
         setSubmitting(false);
         return;
@@ -221,6 +223,7 @@ export default function LoginPage() {
               onClick={() => {
                 setTab("login");
                 setErrorMsg(null);
+                setConfirmEmailWarning(false);
               }}
               className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition ${
                 tab === "login"
@@ -235,7 +238,10 @@ export default function LoginPage() {
               type="button"
               onClick={() => {
                 setTab("signup");
+                setSignupEmail("");
+                setSignupPassword("");
                 setErrorMsg(null);
+                setConfirmEmailWarning(false);
               }}
               className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition ${
                 tab === "signup"
@@ -270,18 +276,21 @@ export default function LoginPage() {
           )}
 
           {tab === "login" ? (
-            <form onSubmit={handleLogin} className="mt-6 space-y-4">
+            <form key="login-form" onSubmit={handleLogin} className="mt-6 space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                <label htmlFor="login-email" className="mb-1.5 block text-xs font-semibold text-slate-700">
                   E-mail institucional
                 </label>
                 <div className="relative">
                   <Mail className="absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
                   <input
+                    id="login-email"
+                    name="login_email"
                     type="email"
+                    autoComplete="email"
                     required={configured}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    value={loginEmail}
+                    onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="seu.nome@fab.mil.br"
                     className="w-full rounded-lg border border-slate-200 py-2 pr-3 pl-9 text-sm text-slate-800 focus:border-[#1867D2] focus:outline-none"
                   />
@@ -289,16 +298,19 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                <label htmlFor="login-password" className="mb-1.5 block text-xs font-semibold text-slate-700">
                   Senha
                 </label>
                 <div className="relative">
                   <Lock className="absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
                   <input
+                    id="login-password"
+                    name="login_password"
                     type="password"
+                    autoComplete="current-password"
                     required={configured}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
                     className="w-full rounded-lg border border-slate-200 py-2 pr-3 pl-9 text-sm text-slate-800 focus:border-[#1867D2] focus:outline-none"
                   />
@@ -315,32 +327,38 @@ export default function LoginPage() {
               </button>
             </form>
           ) : (
-            <form onSubmit={handleSignup} className="mt-5 space-y-4">
+            <form key="signup-form" onSubmit={handleSignup} autoComplete="off" className="mt-5 space-y-4">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label htmlFor="signup-email" className="mb-1 block text-xs font-semibold text-slate-700">
                     E-mail
                   </label>
                   <input
+                    id="signup-email"
+                    name="saci_new_email"
                     type="email"
+                    autoComplete="off"
                     required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="maxmps@fab.mil.br"
+                    value={signupEmail}
+                    onChange={(e) => setSignupEmail(e.target.value)}
+                    placeholder="seu.nome@fab.mil.br"
                     className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#1867D2] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label htmlFor="signup-password" className="mb-1 block text-xs font-semibold text-slate-700">
                     Senha (mín. 6 caracteres)
                   </label>
                   <input
+                    id="signup-password"
+                    name="saci_new_password"
                     type="password"
+                    autoComplete="new-password"
                     required
                     minLength={6}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••"
+                    value={signupPassword}
+                    onChange={(e) => setSignupPassword(e.target.value)}
+                    placeholder="Mínimo 6 caracteres"
                     className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#1867D2] focus:outline-none"
                   />
                 </div>
@@ -348,14 +366,19 @@ export default function LoginPage() {
 
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label htmlFor="signup-posto" className="mb-1 block text-xs font-semibold text-slate-700">
                     Posto / Grad.
                   </label>
                   <select
+                    id="signup-posto"
+                    required
                     value={posto}
                     onChange={(e) => setPosto(e.target.value)}
                     className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#1867D2] focus:outline-none"
                   >
+                    <option value="" disabled>
+                      Selecione...
+                    </option>
                     {POSTOS.map((p) => (
                       <option key={p} value={p}>
                         {p}
@@ -364,23 +387,25 @@ export default function LoginPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label htmlFor="signup-nome-guerra" className="mb-1 block text-xs font-semibold text-slate-700">
                     Nome de Guerra
                   </label>
                   <input
+                    id="signup-nome-guerra"
                     type="text"
                     required
                     value={nomeGuerra}
                     onChange={(e) => setNomeGuerra(e.target.value)}
-                    placeholder="MAX"
+                    placeholder="Ex: SILVA"
                     className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm uppercase focus:border-[#1867D2] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label htmlFor="signup-nome-completo" className="mb-1 block text-xs font-semibold text-slate-700">
                     Nome Completo
                   </label>
                   <input
+                    id="signup-nome-completo"
                     type="text"
                     value={nomeCompleto}
                     onChange={(e) => setNomeCompleto(e.target.value)}
@@ -424,19 +449,22 @@ export default function LoginPage() {
 
                 {omMode === "join" ? (
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-700">
+                    <label htmlFor="signup-invite-code" className="mb-1 block text-xs font-medium text-slate-700">
                       Código de Convite da OM
                     </label>
                     <input
+                      id="signup-invite-code"
+                      name="saci_invite_code"
                       type="text"
+                      autoComplete="off"
                       required
                       value={inviteCode}
                       onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-                      placeholder="Ex: IPEV-ACI-2026"
+                      placeholder="Informe o código de convite da OM"
                       className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold uppercase tracking-wider focus:border-[#1867D2] focus:outline-none"
                     />
                     <p className="mt-1 text-[11px] text-slate-500">
-                      Para o IPEV, utilize <code>IPEV-ACI-2026</code> (o 1º acesso da OM torna-se Administrador ACI automaticamente).
+                      Solicite o código de convite ao Agente de Controle Interno (ACI) da sua OM.
                     </p>
                   </div>
                 ) : (
