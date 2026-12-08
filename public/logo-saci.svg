@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" fill="none">
+  <defs>
+    <linearGradient id="wingSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="shieldNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00277A" />
+      <stop offset="100%" stop-color="#001B56" />
+    </linearGradient>
+  </defs>
+  <!-- Left Wing -->
+  <path d="M4 22 C18 25, 31 28, 39 36 L42 64 C32 54, 21 44, 10 29 Z" fill="url(#wingSilver)" />
+  <path d="M12 36 C21 38, 30 40, 36 46 L37 52 C27 49, 18 45, 12 36 Z" fill="#00277A" />
+  <path d="M18 48 C25 49, 31 51, 36 55 L37 60 C29 58, 23 55, 18 48 Z" fill="#00277A" />
+  <!-- Right Wing -->
+  <path d="M116 22 C102 25, 89 28, 81 36 L78 64 C88 54, 99 44, 110 29 Z" fill="url(#wingSilver)" />
+  <path d="M108 36 C99 38, 90 40, 84 46 L83 52 C93 49, 102 45, 108 36 Z" fill="#00277A" />
+  <path d="M102 48 C95 49, 89 51, 84 55 L83 60 C91 58, 97 55, 102 48 Z" fill="#00277A" />
+  <!-- Central Shield -->
+  <path d="M60 12 L81 21 V45 C81 59 71 70 60 76 C49 70 39 59 39 45 V21 L60 12 Z" fill="url(#shieldNavy)" />
+  <path d="M60 18 L75 24.5 V44.5 C75 55.2 67.8 64.2 60 69.2 C52.2 64.2 45 55.2 45 44.5 V24.5 L60 18 Z" fill="#FFFFFF" />
+  <!-- Ascending Checkmark -->
+  <path d="M49 44.5 L57 52.5 L77 29.5" stroke="#1867D2" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
