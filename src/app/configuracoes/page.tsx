@@ -10,7 +10,6 @@ import {
   Plus,
   RefreshCw,
   RotateCcw,
-  Shield,
   Trash2,
   Users,
 } from "lucide-react";
@@ -345,35 +344,6 @@ export default function ConfiguracoesPage() {
           </div>
         </section>
       </div>
-
-      {/* Guia de Conexão Supabase + Vercel */}
-      <section className="rounded-xl border border-blue-200 bg-white p-5 shadow-xs">
-        <h3 className="flex items-center gap-2 text-sm font-bold text-[#00277A]">
-          <Shield className="h-4 w-4" />
-          Integração Supabase (tgastymzihsiujmykmkc) & Deploy na Vercel
-        </h3>
-        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs text-slate-600">
-          <li>
-            No painel do projeto Supabase <code>tgastymzihsiujmykmkc</code>, abra{" "}
-            <strong>SQL Editor</strong> e execute na ordem{" "}
-            <code>supabase/migrations/0001_initial_schema.sql</code> e{" "}
-            <code>supabase/migrations/0002_seed_ipev_data.sql</code>.
-          </li>
-          <li>
-            Em <strong>Authentication → Providers → Email</strong>, desmarque{" "}
-            <strong>Confirm email</strong> para habilitar autenticação automática imediata ao criar conta.
-          </li>
-          <li>
-            Na <strong>Vercel</strong> (ou no arquivo <code>.env.local</code>), configure{" "}
-            <code>NEXT_PUBLIC_SUPABASE_URL=https://tgastymzihsiujmykmkc.supabase.co</code> e{" "}
-            <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> (Publishable Key do projeto).
-          </li>
-          <li>
-            No primeiro cadastro de acesso ao <strong>IPEV</strong>, informe o código{" "}
-            <code>IPEV-ACI-2026</code> (o primeiro usuário torna-se <strong>ACI Admin</strong> automaticamente).
-          </li>
-        </ol>
-      </section>
     </div>
   );
 }
