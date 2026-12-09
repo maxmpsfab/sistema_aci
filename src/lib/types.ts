@@ -40,17 +40,33 @@ export interface Holiday {
   scope: "nacional" | "estadual" | "municipal" | "om";
 }
 
-export type NormType =
-  | "ICA"
-  | "MCA"
-  | "RADA"
-  | "Lei"
-  | "Decreto"
-  | "Portaria"
-  | "Ofício"
-  | "MD"
-  | "FAX"
-  | "Outro";
+export const NORM_TYPES = [
+  "ICA",
+  "MCA",
+  "NSCA",
+  "DCA",
+  "RADA",
+  "Lei",
+  "Decreto",
+  "Medida Provisória",
+  "Portaria",
+  "Instrução Normativa",
+  "Resolução",
+  "Ofício",
+  "MD",
+  "FAX",
+  "Parecer",
+  "Nota",
+  "Despacho",
+  "Acórdão",
+  "Manual",
+  "Orientação",
+  "BCA",
+  "Modelo",
+  "Outro",
+] as const;
+
+export type NormType = (typeof NORM_TYPES)[number];
 
 export type LegislationStatus = "vigente" | "alterada" | "revogada";
 
@@ -65,6 +81,10 @@ export interface Legislation {
   summary?: string | null;
   url?: string | null;
   published_at?: string | null;
+  /** Categoria/pasta temática do repositório (ex.: "Compras / Aquisição Exterior"). */
+  category?: string | null;
+  /** Caminho do arquivo relativo à pasta raiz do repositório. O conteúdo não é armazenado. */
+  file_path?: string | null;
 }
 
 export interface Subject {

@@ -94,6 +94,8 @@ export function searchNormativeLocally(
         l.norm_type,
         l.issuing_body,
         l.summary ?? "",
+        l.category ?? "",
+        l.file_path ?? "",
         ...attachedLinks.map(
           (s) => `${s.name} ${s.category} ${s.article_reference} ${s.deadline_rule ?? ""} ${s.practical_notes ?? ""}`
         ),
