@@ -16,7 +16,7 @@
   "norm_type": "Manual",
   "issuing_body": "SEFA / CAA",
   "status": "vigente",
-  "summary": "Atribuições do setor de controle interno nas unidades de apoio e apoiadas.",
+  "summary": "Módulo do MCA 172-4 (Digital). Atribuições do setor de controle interno nas unidades de apoio e apoiadas.",
   "published_at": "2020-04-30",
   "category": "ACI",
   "file_path": "ACI\\Modulo_14.pdf"
@@ -170,7 +170,7 @@
   "norm_type": "Manual",
   "issuing_body": "SEFA / DIREF",
   "status": "vigente",
-  "summary": "Modelo de gerenciamento de custos, objetos e centros de custos e apropriação no SIAFI.",
+  "summary": "Módulo do MCA 172-3 (Digital). Modelo de gerenciamento de custos, objetos e centros de custos e apropriação no SIAFI.",
   "published_at": "2026-01-01",
   "category": "Apropriação de Custos",
   "file_path": "Apropriação de Custos\\modulo_19-1.pdf"
@@ -544,7 +544,7 @@
   "norm_type": "Manual",
   "issuing_body": "SEFA / DIREF",
   "status": "vigente",
-  "summary": "Recolhimento de valores por GRU e contabilização de receitas.",
+  "summary": "Módulo do MCA 172-3 (Digital). Recolhimento de valores por GRU e contabilização de receitas.",
   "published_at": "2018-02-20",
   "category": "Cessão de Uso",
   "file_path": "Cessão de Uso\\ICA 172-3 Módulo 3 - GRU.pdf"
@@ -1325,7 +1325,7 @@
   "norm_type": "Manual",
   "issuing_body": "SEFA / DIREF",
   "status": "vigente",
-  "summary": "Demonstração da execução contábil no SIAFI.",
+  "summary": "Módulo do MCA 172-3 (Digital). Demonstração da execução contábil no SIAFI.",
   "published_at": null,
   "category": "Execução Orçamentária",
   "file_path": "Execução Orçamentária\\modulo_13 - DEMONSTRAÇÃO DA EXECUÇÃO CONTÁBIL NO SIAFI.pdf"
@@ -1336,7 +1336,7 @@
   "norm_type": "Manual",
   "issuing_body": "SEFA / DIREF",
   "status": "vigente",
-  "summary": "Bens de consumo, BMP, doação, desfazimento e bens imóveis.",
+  "summary": "Módulo do MCA 172-3 (Digital). Bens de consumo, BMP, doação, desfazimento e bens imóveis.",
   "published_at": "2025-02-05",
   "category": "Execução Orçamentária",
   "file_path": "Execução Orçamentária\\modulo_7  (MANUAL ELETRÔNICO DE EXECUÇÃO ORÇAMENTÁRIA, FINANCEIRA E PATRIMONIAL).pdf"

@@ -272,19 +272,19 @@
     },
     {
       "code": "MCA 172-3",
-      "title": "Manual de Administração Financeira, Contabilidade e Auditoria (Módulo 13)",
+      "title": "Manual de Execução Orçamentária, Financeira e Patrimonial do Comando da Aeronáutica (Digital)",
       "norm_type": "MCA",
       "issuing_body": "SEFA / DIREF",
       "status": "vigente",
-      "summary": "Disciplina demonstrativos de conciliação patrimonial e financeira (Anexos 13A, 13C, 13D, 13E, 13F, 13K, 13L, 13N, 13O, 7C), DGC e atualização do rol de agentes no SIAFI."
+      "summary": "Manual digital da SEFA/DIREF organizado em módulos (ex.: Módulo 3 receitas/GRU, Módulo 7 execução patrimonial, Módulo 13 demonstração da execução contábil e anexos 13A a 13O, Módulo 19 apropriação de custos). Base dos demonstrativos da PCM, do DGC e do rol de agentes no SIAFI. Citado no item 1.3.2 c da ICA 179-1."
     },
     {
       "code": "MCA 172-4",
-      "title": "Manual Eletrônico de Administração da Aeronáutica — RADA-e (Módulo 15)",
+      "title": "Manual de Procedimentos das Unidades de Apoio e Apoiadas (Digital)",
       "norm_type": "MCA",
       "issuing_body": "SEFA",
       "status": "vigente",
-      "summary": "Manual de execução do RADA-e, substituindo modelos anteriores como o Anexo N (consumo por conta corrente, item 15.1.3.1 b) e Anexos H e I do Módulo 9."
+      "summary": "Manual digital da SEFA com os procedimentos entre unidades de apoio e apoiadas (ex.: Módulo 7 alterações patrimoniais, Módulo 14 controle interno, Módulo 15 prestação de contas e PAG, item 15.1.3.1 b do Anexo N). Citado no item 1.3.2 d da ICA 179-1."
     },
     {
       "code": "RADA-e (Portaria 25/GC3/2021)",
@@ -304,19 +304,11 @@
     },
     {
       "code": "ICA 174-3",
-      "title": "Controle de Procedimentos de Ressarcimento ao Erário (Anexo G)",
+      "title": "Controle de Procedimentos de Ressarcimento ao Erário (ICA 174-3/2018)",
       "norm_type": "ICA",
       "issuing_body": "SEFA / CENCIAR",
       "status": "vigente",
-      "summary": "Estabelece o controle e remessa mensal até o 10º dia útil ao CENCIAR quando houver processo de ressarcimento ao erário em andamento."
-    },
-    {
-      "code": "MCA 174-3",
-      "title": "Manual de Acompanhamento de Processos Administrativos de Gestão (PAG)",
-      "norm_type": "MCA",
-      "issuing_body": "SEFA",
-      "status": "vigente",
-      "summary": "Define o Mapa de Acompanhamento dos PAG (Anexo G) sob gestão administrativa e controle pela ACI."
+      "summary": "Anexo G — Controle de Procedimentos de Ressarcimento ao Erário: remessa ao CENCIAR até o 10º dia útil quando houver processo de ressarcimento em andamento (FAX 3/SCCO/292)."
     },
     {
       "code": "MCA 177-2",
@@ -606,10 +598,10 @@
     },
     {
       "subject_name": "Prestação de Contas Mensal (PCM) e Anexos",
-      "legislation_code": "MCA 174-3",
-      "article_reference": "Anexo G — Mapa dos PAG",
+      "legislation_code": "ICA 179-1",
+      "article_reference": "Anexo G — Processos Administrativos de Gestão (PAG)",
       "deadline_rule": "Mensal",
-      "practical_notes": "Acompanhamento dos Processos Administrativos de Gestão pela EAD-RH/ACI."
+      "practical_notes": "Acompanhamento mensal dos PAG pela EAD-RH/ACI. Procedimentos no Módulo 13 do MCA 172-3 e no Módulo 15 do MCA 172-4 (item 4.1.5 da ICA 179-1)."
     },
     {
       "subject_name": "Demonstrativo Geral de Custos (DGC)",
@@ -677,7 +669,7 @@
     {
       "subject_name": "Ressarcimento ao Erário, Convênios e Reinclusão Judicial",
       "legislation_code": "ICA 174-3",
-      "article_reference": "Anexo G + FAX 3/SCCO/292",
+      "article_reference": "Anexo G — Controle de Procedimentos de Ressarcimento ao Erário",
       "deadline_rule": "Até 10º dia útil (se houver processo)",
       "practical_notes": "Confirmar envio ao CENCIAR pela EAD-RH com cópia ao ACI."
     },
@@ -1093,7 +1085,7 @@
       "destination": "IPEV",
       "deadline_label": null,
       "deadline_business_day": null,
-      "title": "Anexo G - Mapa de Acompanhamento dos PAG (MCA 174-3)",
+      "title": "Anexo G - Mapa de Acompanhamento dos PAG",
       "legislation_code": "ICA 179-1",
       "sector_sigla": "EAD-RH",
       "notes": null,
