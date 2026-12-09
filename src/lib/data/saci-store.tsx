@@ -930,6 +930,8 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
                 summary: input.summary ?? null,
                 url: input.url ?? null,
                 published_at: input.published_at ?? null,
+                category: input.category ?? null,
+                file_path: input.file_path ?? null,
               },
             ],
           });

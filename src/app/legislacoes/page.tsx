@@ -1,10 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
+  Check,
+  Copy,
+  ExternalLink,
   FileText,
+  FolderOpen,
   Link2,
+  Pencil,
   Plus,
   Search,
   Tag,
@@ -13,24 +18,31 @@ import {
 import { useSaci } from "@/lib/data/saci-store";
 import { Modal } from "@/components/ui/Modal";
 import { cn } from "@/lib/utils";
+import { NORM_TYPES } from "@/lib/types";
 import type {
+  Legislation,
   LegislationStatus,
   NormativeSearchResult,
   NormType,
 } from "@/lib/types";
 
-const NORM_TYPES: NormType[] = [
-  "ICA",
-  "MCA",
-  "RADA",
-  "Lei",
-  "Decreto",
-  "Portaria",
-  "Ofício",
-  "MD",
-  "FAX",
-  "Outro",
-];
+/** Pasta raiz padrão do repositório local de legislações (pode ser alterada na tela). */
+const DEFAULT_ROOT_PATH = "C:\\Users\\maxmps\\Desktop\\Legislações";
+const ROOT_PATH_STORAGE_KEY = "saci.legislacoes.rootPath";
+const PAGE_SIZE = 40;
+
+function buildFullPath(root: string, relative: string): string {
+  const cleanRoot = root.replace(/[\\/]+$/, "");
+  const cleanRel = relative.replace(/\//g, "\\").replace(/^\\+/, "");
+  return `${cleanRoot}\\${cleanRel}`;
+}
+
+function formatDate(iso?: string | null): string | null {
+  if (!iso) return null;
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  if (!y || !m || !d) return null;
+  return `${d}/${m}/${y}`;
+}
 
 export default function LegislacoesPage() {
   const {
@@ -48,6 +60,15 @@ export default function LegislacoesPage() {
   const [mode, setMode] = useState<"all" | "subject" | "legislation">("all");
   const [normTypeFilter, setNormTypeFilter] = useState<string>("TODOS");
   const [statusFilter, setStatusFilter] = useState<string>("TODOS");
+  const [categoryFilter, setCategoryFilter] = useState<string>("TODAS");
+  const [paging, setPaging] = useState<{ key: string; count: number }>({
+    key: "",
+    count: PAGE_SIZE,
+  });
+  const [rootPath, setRootPath] = useState(DEFAULT_ROOT_PATH);
+  const [editingRoot, setEditingRoot] = useState(false);
+  const [rootDraft, setRootDraft] = useState(DEFAULT_ROOT_PATH);
+  const [copiedId, setCopiedId] = useState<number | null>(null);
   const [results, setResults] = useState<NormativeSearchResult>({
     subjects: [],
     legislations: [],
@@ -70,6 +91,9 @@ export default function LegislacoesPage() {
   const [legStatus, setLegStatus] = useState<LegislationStatus>("vigente");
   const [legSummary, setLegSummary] = useState("");
   const [legUrl, setLegUrl] = useState("");
+  const [legCategory, setLegCategory] = useState("");
+  const [legFilePath, setLegFilePath] = useState("");
+  const [legPublishedAt, setLegPublishedAt] = useState("");
 
   const [linkModalOpen, setLinkModalOpen] = useState(false);
   const [linkSubId, setLinkSubId] = useState<number>(0);
@@ -87,6 +111,11 @@ export default function LegislacoesPage() {
       const m = sp.get("mode");
       if (q) setQuery(q);
       if (m === "subject" || m === "legislation" || m === "all") setMode(m);
+      const storedRoot = window.localStorage.getItem(ROOT_PATH_STORAGE_KEY);
+      if (storedRoot) {
+        setRootPath(storedRoot);
+        setRootDraft(storedRoot);
+      }
     });
     return () => {
       active = false;
@@ -104,13 +133,72 @@ export default function LegislacoesPage() {
     };
   }, [data, query, mode, searchNormative]);
 
+  const categories = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const l of data?.legislations ?? []) {
+      const cat = l.category?.trim() || "Sem categoria";
+      counts.set(cat, (counts.get(cat) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+  }, [data?.legislations]);
+
+  // A paginação volta ao início sempre que a busca ou os filtros mudam.
+  const filterKey = [query, mode, normTypeFilter, statusFilter, categoryFilter].join("|");
+  const visibleCount = paging.key === filterKey ? paging.count : PAGE_SIZE;
+
   if (!data) return null;
 
   const filteredLegislations = results.legislations.filter((l) => {
     if (normTypeFilter !== "TODOS" && l.norm_type !== normTypeFilter) return false;
     if (statusFilter !== "TODOS" && l.status !== statusFilter) return false;
+    if (categoryFilter !== "TODAS" && (l.category?.trim() || "Sem categoria") !== categoryFilter)
+      return false;
     return true;
   });
+  const visibleLegislations = filteredLegislations.slice(0, visibleCount);
+
+  function openLegislationModal(leg?: Legislation) {
+    setLegId(leg?.id);
+    setLegCode(leg?.code ?? "");
+    setLegTitle(leg?.title ?? "");
+    setLegType(leg?.norm_type ?? "ICA");
+    setLegBody(leg?.issuing_body ?? "COMAER");
+    setLegStatus(leg?.status ?? "vigente");
+    setLegSummary(leg?.summary ?? "");
+    setLegUrl(leg?.url ?? "");
+    setLegCategory(leg?.category ?? (categoryFilter !== "TODAS" ? categoryFilter : ""));
+    setLegFilePath(leg?.file_path ?? "");
+    setLegPublishedAt(leg?.published_at?.slice(0, 10) ?? "");
+    setLegModalOpen(true);
+  }
+
+  async function confirmDeleteLegislation(leg: Legislation) {
+    const ok = window.confirm(
+      `Excluir a referência "${leg.code}" do repositório?\n\nO arquivo na sua pasta não é apagado; só a referência no SACI.`
+    );
+    if (!ok) return;
+    await deleteLegislation(leg.id);
+  }
+
+  async function copyPath(leg: Legislation) {
+    if (!leg.file_path) return;
+    const full = buildFullPath(rootPath, leg.file_path);
+    try {
+      await navigator.clipboard.writeText(full);
+      setCopiedId(leg.id);
+      window.setTimeout(() => setCopiedId((cur) => (cur === leg.id ? null : cur)), 2000);
+    } catch {
+      window.prompt("Copie o caminho do arquivo:", full);
+    }
+  }
+
+  function saveRootPath() {
+    const next = rootDraft.trim() || DEFAULT_ROOT_PATH;
+    setRootPath(next);
+    setRootDraft(next);
+    window.localStorage.setItem(ROOT_PATH_STORAGE_KEY, next);
+    setEditingRoot(false);
+  }
 
   async function saveSubject(e: React.FormEvent) {
     e.preventDefault();
@@ -138,6 +226,9 @@ export default function LegislacoesPage() {
       status: legStatus,
       summary: legSummary.trim() || null,
       url: legUrl.trim() || null,
+      category: legCategory.trim() || null,
+      file_path: legFilePath.trim().replace(/\//g, "\\") || null,
+      published_at: legPublishedAt || null,
     });
     setLegModalOpen(false);
   }
@@ -186,17 +277,7 @@ export default function LegislacoesPage() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setLegId(undefined);
-                setLegCode("");
-                setLegTitle("");
-                setLegType("ICA");
-                setLegBody("COMAER");
-                setLegStatus("vigente");
-                setLegSummary("");
-                setLegUrl("");
-                setLegModalOpen(true);
-              }}
+              onClick={() => openLegislationModal()}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#1867D2] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1455B0]"
             >
               <Plus className="h-3.5 w-3.5" />
@@ -257,7 +338,20 @@ export default function LegislacoesPage() {
             ))}
           </div>
 
-          <div className="flex shrink-0 gap-2">
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <select
+              aria-label="Filtrar por categoria"
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+              className="max-w-[220px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-700"
+            >
+              <option value="TODAS">Todas as Categorias</option>
+              {categories.map(([cat, count]) => (
+                <option key={cat} value={cat}>
+                  {cat} ({count})
+                </option>
+              ))}
+            </select>
             <select
               aria-label="Filtrar por tipo de norma"
               value={normTypeFilter}
@@ -412,12 +506,49 @@ export default function LegislacoesPage() {
               </h3>
             </div>
 
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+              <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[#1867D2]" />
+              <span className="font-semibold">Pasta do repositório:</span>
+              {editingRoot ? (
+                <>
+                  <input
+                    type="text"
+                    aria-label="Pasta raiz do repositório"
+                    value={rootDraft}
+                    onChange={(e) => setRootDraft(e.target.value)}
+                    className="min-w-[220px] flex-1 rounded border border-slate-300 bg-white px-2 py-1 font-mono text-[11px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={saveRootPath}
+                    className="rounded bg-[#1867D2] px-2 py-1 font-semibold text-white"
+                  >
+                    Salvar
+                  </button>
+                </>
+              ) : (
+                <>
+                  <code className="break-all">{rootPath}</code>
+                  <button
+                    type="button"
+                    onClick={() => setEditingRoot(true)}
+                    className="font-semibold text-[#1867D2] hover:underline"
+                  >
+                    alterar
+                  </button>
+                </>
+              )}
+              <span className="w-full text-[10px] text-slate-400">
+                Só as referências ficam no SACI. Use &ldquo;Copiar caminho&rdquo; e cole no Explorador de Arquivos para abrir o documento.
+              </span>
+            </div>
+
             {filteredLegislations.length === 0 ? (
               <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">
                 Nenhuma legislação encontrada para &ldquo;{query}&rdquo;.
               </div>
             ) : (
-              filteredLegislations.map((leg) => (
+              visibleLegislations.map((leg) => (
                 <article
                   key={leg.id}
                   className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-blue-200"
@@ -441,23 +572,87 @@ export default function LegislacoesPage() {
                           {leg.status}
                         </span>
                         <span className="text-[11px] text-slate-500">{leg.issuing_body}</span>
+                        {formatDate(leg.published_at) && (
+                          <span className="text-[11px] text-slate-400">
+                            • {formatDate(leg.published_at)}
+                          </span>
+                        )}
                       </div>
+                      {leg.category && (
+                        <button
+                          type="button"
+                          onClick={() => setCategoryFilter(leg.category?.trim() || "Sem categoria")}
+                          className="mt-1 inline-block rounded bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-[#00277A] hover:bg-blue-100"
+                        >
+                          {leg.category}
+                        </button>
+                      )}
                       <h4 className="mt-1.5 text-sm font-bold text-slate-800">
                         {leg.code} — {leg.title}
                       </h4>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => void deleteLegislation(leg.id)}
-                      title="Excluir legislação"
-                      className="rounded p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="flex shrink-0 gap-1">
+                      <button
+                        type="button"
+                        onClick={() => openLegislationModal(leg)}
+                        title="Editar legislação"
+                        className="rounded p-1.5 text-[#1867D2] hover:bg-blue-50"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void confirmDeleteLegislation(leg)}
+                        title="Excluir legislação"
+                        className="rounded p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
 
                   {leg.summary && (
                     <p className="mt-1.5 text-xs text-slate-600">{leg.summary}</p>
+                  )}
+
+                  {(leg.file_path || leg.url) && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+                      {leg.file_path && (
+                        <>
+                          <code
+                            className="min-w-0 flex-1 truncate rounded bg-slate-50 px-2 py-1 text-slate-600"
+                            title={buildFullPath(rootPath, leg.file_path)}
+                          >
+                            {leg.file_path}
+                          </code>
+                          <button
+                            type="button"
+                            onClick={() => void copyPath(leg)}
+                            className="inline-flex items-center gap-1 rounded border border-slate-200 px-2 py-1 font-semibold text-slate-700 hover:bg-slate-50"
+                          >
+                            {copiedId === leg.id ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-600" /> Copiado
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" /> Copiar caminho
+                              </>
+                            )}
+                          </button>
+                        </>
+                      )}
+                      {leg.url && (
+                        <a
+                          href={leg.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded border border-slate-200 px-2 py-1 font-semibold text-[#1867D2] hover:bg-blue-50"
+                        >
+                          <ExternalLink className="h-3 w-3" /> Abrir link
+                        </a>
+                      )}
+                    </div>
                   )}
 
                   {/* Assuntos regidos por esta legislação */}
@@ -497,6 +692,16 @@ export default function LegislacoesPage() {
                   </div>
                 </article>
               ))
+            )}
+
+            {filteredLegislations.length > visibleCount && (
+              <button
+                type="button"
+                onClick={() => setPaging({ key: filterKey, count: visibleCount + PAGE_SIZE })}
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-[#1867D2] hover:bg-blue-50"
+              >
+                Mostrar mais ({filteredLegislations.length - visibleCount} restantes)
+              </button>
             )}
           </section>
         )}
@@ -575,7 +780,7 @@ export default function LegislacoesPage() {
       <Modal
         open={legModalOpen}
         onClose={() => setLegModalOpen(false)}
-        title="Lançar Legislação de Referência"
+        title={legId ? "Editar Legislação de Referência" : "Lançar Legislação de Referência"}
       >
         <form onSubmit={saveLegislation} className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-3">
@@ -631,15 +836,73 @@ export default function LegislacoesPage() {
               className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
             />
           </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Órgão Emissor
+              </label>
+              <input
+                type="text"
+                required
+                value={legBody}
+                onChange={(e) => setLegBody(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Data de Publicação
+              </label>
+              <input
+                type="date"
+                value={legPublishedAt}
+                onChange={(e) => setLegPublishedAt(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+              />
+            </div>
+          </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Órgão Emissor
+              Categoria (pasta)
             </label>
             <input
               type="text"
-              required
-              value={legBody}
-              onChange={(e) => setLegBody(e.target.value)}
+              list="legislation-categories"
+              value={legCategory}
+              onChange={(e) => setLegCategory(e.target.value)}
+              placeholder="Ex: Compras / Aquisição Exterior"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            />
+            <datalist id="legislation-categories">
+              {categories.map(([cat]) => (
+                <option key={cat} value={cat} />
+              ))}
+            </datalist>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Arquivo (caminho dentro da pasta do repositório)
+            </label>
+            <input
+              type="text"
+              value={legFilePath}
+              onChange={(e) => setLegFilePath(e.target.value)}
+              placeholder="Ex: Compras\Parecer n 00017_2024_CNLCA_CGU_AGU.pdf"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-xs"
+            />
+            <p className="mt-1 text-[10px] text-slate-400">
+              Só o caminho é salvo. O arquivo continua na sua pasta {rootPath}.
+            </p>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Link externo (opcional)
+            </label>
+            <input
+              type="url"
+              value={legUrl}
+              onChange={(e) => setLegUrl(e.target.value)}
+              placeholder="https://..."
               className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
             />
           </div>
