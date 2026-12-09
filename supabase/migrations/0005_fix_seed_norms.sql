@@ -2,7 +2,8 @@
 -- - MCA 172-3 e MCA 172-4: títulos e resumos conforme o item 1.3.2 da ICA 179-1.
 -- - ICA 174-3: o Anexo G é o Controle de Procedimentos de Ressarcimento ao Erário (ICA 174-3/2018).
 -- - "MCA 174-3" não existe na ICA 179-1: o Anexo G dos PAG é da própria ICA 179-1.
---   O vínculo da PCM passa para a ICA 179-1 e a referência "MCA 174-3" é removida.
+--   O vínculo da PCM passa para a ICA 179-1, a referência "MCA 174-3" é removida
+--   e o item 17 da PCM deixa de citá-la.
 -- - Módulos do repositório indicam a qual manual pertencem.
 -- Idempotente.
 
@@ -50,6 +51,11 @@ begin
   end if;
   delete from public.legislations
    where organization_id = v_org_id and code = 'MCA 174-3' and file_path is null;
+
+  -- PCM: nome do item 17 sem a referência inexistente
+  update public.pcm_documents
+     set title = 'Anexo G - Mapa de Acompanhamento dos PAG'
+   where organization_id = v_org_id and title = 'Anexo G - Mapa de Acompanhamento dos PAG (MCA 174-3)';
 
   -- Módulos do repositório: indicar o manual de origem
   update public.legislations l
