@@ -328,6 +328,10 @@ export function SaciProvider({ children }: { children: React.ReactNode }) {
     }
     const supabase = createClient();
     await supabase.auth.signOut();
+    // PWA: garante que nada fique em cache no aparelho após sair da conta.
+    if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.controller?.postMessage({ type: "CLEAR_CACHES" });
+    }
     setData(null);
     router.replace("/login");
   }, [configured, router]);

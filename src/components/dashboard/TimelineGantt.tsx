@@ -80,7 +80,7 @@ export function TimelineGantt({
   }, [rangeStartISO, todayISO, totalSpanDays]);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
       {/* Cabeçalho do card + barra de ferramentas à direita (espelhando image.png) */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">

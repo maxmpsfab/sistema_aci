@@ -166,8 +166,8 @@ export default function RiscosPage() {
 
       {/* Matriz 5x5 + Ranking GUT */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-6">
-          <div className="mb-3 flex items-center justify-between">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-6 sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-800">
               Matriz de Riscos 5×5 (Impacto × Probabilidade)
             </h3>
@@ -245,7 +245,7 @@ export default function RiscosPage() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-6">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-6 sm:p-5">
           <h3 className="mb-3 text-sm font-bold text-slate-800">
             Priorização por Matriz GUT (Gravidade × Urgência × Tendência)
           </h3>
@@ -292,7 +292,7 @@ export default function RiscosPage() {
           return (
             <article
               key={r.id}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">

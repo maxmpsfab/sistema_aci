@@ -43,3 +43,101 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* ---------- Responsivo / PWA ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Campos nunca empurram o layout para fora da tela. */
+@layer base {
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Itens de grid nunca forçam a página a ficar mais larga que a tela
+   (tabelas e o Gantt rolam dentro do próprio card). */
+.grid > * {
+  min-width: 0;
+}
+
+/* Em telas de toque: evita o zoom automático do iOS ao focar campos
+   e garante área de toque confortável. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select:not([data-compact]),
+  textarea {
+    font-size: 16px;
+  }
+  button,
+  a,
+  select,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/* Tabelas largas: rolagem horizontal suave no celular. */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Tabela que vira lista de cartões no celular.
+   Cada <td> precisa de data-label com o nome da coluna. */
+@media (max-width: 639.98px) {
+  table.saci-stack,
+  table.saci-stack tbody,
+  table.saci-stack tr,
+  table.saci-stack td {
+    display: block;
+    width: 100%;
+  }
+  table.saci-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  table.saci-stack tr {
+    padding: 0.75rem 0.25rem;
+  }
+  table.saci-stack td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: start;
+    padding: 0.25rem 0.5rem !important;
+    text-align: left !important;
+  }
+  table.saci-stack td::before {
+    content: attr(data-label);
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    padding-top: 0.15rem;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+  table.saci-stack td > * {
+    grid-column: 2;
+    min-width: 0;
+    justify-self: start;
+  }
+  table.saci-stack td:empty {
+    display: none;
+  }
+}
