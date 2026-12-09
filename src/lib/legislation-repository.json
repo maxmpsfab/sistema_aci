@@ -1342,6 +1342,17 @@
   "file_path": "Execução Orçamentária\\modulo_7  (MANUAL ELETRÔNICO DE EXECUÇÃO ORÇAMENTÁRIA, FINANCEIRA E PATRIMONIAL).pdf"
  },
  {
+  "code": "RICA 21-99",
+  "title": "Regimento Interno do IPEV (RICA 21-99)",
+  "norm_type": "Portaria",
+  "issuing_body": "DCTA",
+  "status": "vigente",
+  "summary": "Portaria DCTA/DDO nº 365/2025 aprova o Regimento Interno do Instituto de Pesquisas e Ensaios em Voo.",
+  "published_at": "2025-04-22",
+  "category": "Geral",
+  "file_path": "077-BCA-ANEXO 1 -RICA 21-99 (DCTA).pdf"
+ },
+ {
   "code": "DCA 16-2",
   "title": "Gestão de Riscos no Comando da Aeronáutica",
   "norm_type": "DCA",
@@ -1846,17 +1857,6 @@
   "published_at": "2025-01-01",
   "category": "Ressarcimento ICT",
   "file_path": "Ressarcimento ICT\\Parecer n 001972025NPDISCGPCGUAGU.PDF"
- },
- {
-  "code": "RICA 21-99",
-  "title": "Regimento Interno do IPEV (RICA 21-99)",
-  "norm_type": "Portaria",
-  "issuing_body": "DCTA",
-  "status": "vigente",
-  "summary": "Portaria DCTA/DDO nº 365/2025 aprova o Regimento Interno do Instituto de Pesquisas e Ensaios em Voo.",
-  "published_at": "2025-04-22",
-  "category": "Ressarcimento ICT",
-  "file_path": "077-BCA-ANEXO 1 -RICA 21-99 (DCTA).pdf"
  },
  {
   "code": "Nota 00511/2025/COJAER/CGU/AGU",
