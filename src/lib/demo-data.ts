@@ -1,5 +1,6 @@
 import ipevSeed from "./ipev-seed.json";
 import legislationRepository from "./legislation-repository.json";
+import subjectRepository from "./subject-repository.json";
 import type {
   Holiday,
   Inventory,
@@ -134,9 +135,13 @@ function buildIpevWorkspace(): SaciWorkspaceData {
       file_path: ref.file_path,
     });
   }
+  const seedCategories: Record<string, string> = subjectRepository.legislation_categories;
+  for (const l of legislations) {
+    if (!l.category && seedCategories[l.code]) l.category = seedCategories[l.code];
+  }
   const legByCode = new Map(legislations.map((l) => [l.code, l.id]));
 
-  const subjects: Subject[] = ipevSeed.subjects.map((s, i) => ({
+  const subjects: Subject[] = [...ipevSeed.subjects, ...subjectRepository.subjects].map((s, i) => ({
     id: i + 1,
     organization_id: orgId,
     name: s.name,
@@ -147,7 +152,7 @@ function buildIpevWorkspace(): SaciWorkspaceData {
   const subByName = new Map(subjects.map((s) => [s.name, s.id]));
 
   const subjectLegislations: SubjectLegislation[] = [];
-  ipevSeed.subject_legislations.forEach((lk, i) => {
+  [...ipevSeed.subject_legislations, ...subjectRepository.links].forEach((lk, i) => {
     const sid = subByName.get(lk.subject_name);
     const lid = legByCode.get(lk.legislation_code);
     if (sid && lid) {

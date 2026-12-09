@@ -1,0 +1,1642 @@
+{
+  "legislation_categories": {
+    "DCA 160-1": "Integridade",
+    "Decreto 10.889/2021": "Integridade",
+    "Lei 12.813/2013": "Integridade",
+    "FAX 3/SCCO/292": "Ressarcimento ao Erário",
+    "ICA 174-3": "Ressarcimento ao Erário",
+    "ICA 79-1": "ACI",
+    "MD 42/SCPA_SSAU/856": "ACI",
+    "MCA 172-3": "Prestação de Contas",
+    "MCA 172-4": "Prestação de Contas",
+    "MCA 174-3": "Prestação de Contas",
+    "Ofício 364/SSAU/6084": "Prestação de Contas",
+    "MCA 177-2": "Inclusão e Reinclusão por Força Judicial",
+    "MD 558/GAP-SJ/19904": "Contratos e Convênios",
+    "Ofício 203/SCCO/13185": "Convênios",
+    "RADA-e (Portaria 25/GC3/2021)": "Geral"
+  },
+  "subjects": [
+    {
+      "name": "Governança e Gestão de Riscos",
+      "category": "Governança",
+      "summary": "Governança organizacional, gestão de riscos da OM e lançamento dos percentuais de riscos no GPAER.",
+      "tags": [
+        "governança",
+        "riscos",
+        "DCA 16-2",
+        "TCU"
+      ]
+    },
+    {
+      "name": "Licitações e Contratações (Lei 14.133/2021)",
+      "category": "Licitações e Compras",
+      "summary": "Orientações jurídicas e normativas para fase interna, habilitação, contratação direta, dispensa eletrônica e fracionamento.",
+      "tags": [
+        "licitação",
+        "14.133",
+        "dispensa",
+        "habilitação",
+        "contratação direta"
+      ]
+    },
+    {
+      "name": "Pesquisa de Preços e Memória de Cálculo",
+      "category": "Licitações e Compras",
+      "summary": "Elaboração da pesquisa de preços e da memória de cálculo dos quantitativos nos processos de contratação.",
+      "tags": [
+        "pesquisa de preços",
+        "memória de cálculo",
+        "estimativa"
+      ]
+    },
+    {
+      "name": "Sistema de Registro de Preços (ARP)",
+      "category": "Licitações e Compras",
+      "summary": "Prorrogação, renovação de quantitativos, reajuste e uso do SRP em dispensa por valor.",
+      "tags": [
+        "ARP",
+        "SRP",
+        "registro de preços",
+        "prorrogação"
+      ]
+    },
+    {
+      "name": "Plataforma Contrata+Brasil",
+      "category": "Licitações e Compras",
+      "summary": "Uso da plataforma Contrata+Brasil para contratação de serviços e orientações da SEFA/DIREF.",
+      "tags": [
+        "Contrata+Brasil",
+        "serviços",
+        "SIAFI"
+      ]
+    },
+    {
+      "name": "Plano de Contratações Anual (PCA/PGC)",
+      "category": "Licitações e Compras",
+      "summary": "Formalização das demandas (DFD) no PGC e cadastramento no SIASG para o PCA.",
+      "tags": [
+        "PCA",
+        "PGC",
+        "DFD",
+        "SIASG"
+      ]
+    },
+    {
+      "name": "Aquisições e Contratações no Exterior",
+      "category": "Licitações e Compras",
+      "summary": "Enquadramento no art. 18 da Portaria GM-MD 5.175/2021, CABW, reclamação/garantia e cursos no exterior.",
+      "tags": [
+        "exterior",
+        "CABW",
+        "art. 18",
+        "CELOG"
+      ]
+    },
+    {
+      "name": "Convênios, Acordos de Cooperação e Parcerias",
+      "category": "Convênios e Inovação",
+      "summary": "Celebração, listas de verificação, vigência, aditamentos e acompanhamento de convênios, TED e acordos de cooperação.",
+      "tags": [
+        "convênio",
+        "acordo de cooperação",
+        "TED",
+        "SISCONVAER"
+      ]
+    },
+    {
+      "name": "Inovação, PD&I e Transferência de Tecnologia",
+      "category": "Convênios e Inovação",
+      "summary": "Instrumentos do SINAER, projetos 2027, licenciamento de tecnologia e prestação de contas de PD&I.",
+      "tags": [
+        "inovação",
+        "PD&I",
+        "SINAER",
+        "fundação de apoio"
+      ]
+    },
+    {
+      "name": "Ressarcimento pelo Uso de Capital Intelectual e Infraestrutura (ICT)",
+      "category": "Convênios e Inovação",
+      "summary": "Ressarcimento à ICT pelo uso de capital intelectual e infraestrutura de pesquisa.",
+      "tags": [
+        "ICT",
+        "ressarcimento",
+        "infraestrutura"
+      ]
+    },
+    {
+      "name": "Execução Orçamentária, Financeira e Contábil",
+      "category": "Contas e Finanças",
+      "summary": "Proposta orçamentária, execução contábil e patrimonial no SIAFI, receitas por GRU e responsabilidade fiscal.",
+      "tags": [
+        "orçamento",
+        "SIAFI",
+        "contabilidade",
+        "GRU"
+      ]
+    },
+    {
+      "name": "Cessão e Permissão de Uso de Bens Públicos",
+      "category": "Inventários e Patrimônio",
+      "summary": "Cessão/permissão de uso de áreas e do pátio, tarifas aeroportuárias, arrecadação e uso de imóveis por terceiros.",
+      "tags": [
+        "cessão de uso",
+        "permissão de uso",
+        "pátio",
+        "tarifas"
+      ]
+    },
+    {
+      "name": "Auditoria Financeira do Ativo Imobilizado (CGU/e-Aud)",
+      "category": "Auditoria e Inspeção",
+      "summary": "Auditoria financeira do ciclo do ativo imobilizado e monitoramento das recomendações no e-Aud.",
+      "tags": [
+        "auditoria",
+        "ativo imobilizado",
+        "e-Aud",
+        "CGU"
+      ]
+    },
+    {
+      "name": "Ajuda de Custo e Diárias",
+      "category": "Pessoal e Financeiro",
+      "summary": "Concessão de ajuda de custo e diárias a militares e servidores civis.",
+      "tags": [
+        "ajuda de custo",
+        "diárias",
+        "movimentação"
+      ]
+    },
+    {
+      "name": "Auxílio-Fardamento",
+      "category": "Pessoal e Financeiro",
+      "summary": "Pagamento integral (complemento retroativo) e cumulativo do auxílio-fardamento.",
+      "tags": [
+        "auxílio-fardamento",
+        "retroativo",
+        "requerimento"
+      ]
+    },
+    {
+      "name": "Adicional de Compensação Orgânica (ACO)",
+      "category": "Pessoal e Financeiro",
+      "summary": "Requisitos, provas aéreas/salto, cotas e análise jurídica do ACO.",
+      "tags": [
+        "ACO",
+        "compensação orgânica",
+        "atividade aérea",
+        "provas aéreas"
+      ]
+    },
+    {
+      "name": "Remuneração dos Militares",
+      "category": "Pessoal e Financeiro",
+      "summary": "Base legal da remuneração, adicionais e gratificações dos militares.",
+      "tags": [
+        "remuneração",
+        "adicionais",
+        "MP 2.215-10"
+      ]
+    },
+    {
+      "name": "Indenização de Cursos e Estágios",
+      "category": "Pessoal e Financeiro",
+      "summary": "Indenização ao erário por cursos e estágios, custo aluno-curso, amortização e inscrição em dívida ativa.",
+      "tags": [
+        "indenização",
+        "cursos",
+        "CAC",
+        "dívida ativa"
+      ]
+    },
+    {
+      "name": "PTTC — Prestação de Tarefa por Tempo Certo",
+      "category": "Pessoal e Financeiro",
+      "summary": "Manifestações jurídicas sobre o PTTC.",
+      "tags": [
+        "PTTC",
+        "tempo certo"
+      ]
+    },
+    {
+      "name": "Direitos, Licenças e Situações de Pessoal Militar",
+      "category": "Pessoal e Financeiro",
+      "summary": "LTIP/LACC, união estável, dependente com TEA, compensação pecuniária e perfil profissional.",
+      "tags": [
+        "LTIP",
+        "LACC",
+        "união estável",
+        "TEA",
+        "compensação pecuniária"
+      ]
+    },
+    {
+      "name": "Teses Jurídicas e Jurisprudência (CONJUR/TCU)",
+      "category": "Jurídico",
+      "summary": "Teses uniformizadas da CONJUR-MD e jurisprudência do TCU aplicáveis à gestão.",
+      "tags": [
+        "teses",
+        "CONJUR",
+        "COJAER",
+        "TCU",
+        "acórdão"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "subject_name": "Itens de Boletim de Natureza Financeira",
+      "legislation_code": "Ofício 27/SOT/2341",
+      "article_reference": "Classificação arquivística de itens de BI",
+      "deadline_rule": null,
+      "practical_notes": "Classificação, temporalidade e destinação dos itens de boletim interno."
+    },
+    {
+      "subject_name": "Calendário Administrativo e GPAER",
+      "legislation_code": "RICA 21-99",
+      "article_reference": "Regimento Interno do IPEV",
+      "deadline_rule": null,
+      "practical_notes": "Setores e atribuições regimentais usados para distribuir as tarefas do calendário."
+    },
+    {
+      "subject_name": "Comissões de Inventário Analítico",
+      "legislation_code": "RADA-e Manual D",
+      "article_reference": "Inventário de bens patrimoniais",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissões de Inventário Analítico",
+      "legislation_code": "Módulo 7 - Execução Patrimonial",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Alterações Patrimoniais de Bens Móveis Permanentes (BMP)",
+      "legislation_code": "RADA-e Manual D",
+      "article_reference": "Bens móveis permanentes",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Alterações Patrimoniais de Bens Móveis Permanentes (BMP)",
+      "legislation_code": "Módulo 7 - Execução Patrimonial",
+      "article_reference": "BMP, doação e desfazimento",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Alterações Patrimoniais de Bens Móveis Permanentes (BMP)",
+      "legislation_code": "Manual SISADM Cap. 9.1 - REUTILIZAR",
+      "article_reference": "Projeto REUTILIZAR",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Alterações Patrimoniais de Bens Móveis Permanentes (BMP)",
+      "legislation_code": "Ofício 120/SRG/6442",
+      "article_reference": "Projeto REUTILIZAR — prazos do GAP-SJ",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Alterações Patrimoniais de Bens Móveis Permanentes (BMP)",
+      "legislation_code": "Ofício 39/AP1/9975",
+      "article_reference": "Projeto REUTILIZAR — diretrizes da DIRAD",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Alterações Patrimoniais de Bens Móveis Permanentes (BMP)",
+      "legislation_code": "Ofício 41/AP1/10125",
+      "article_reference": "Projeto REUTILIZAR — diretrizes da DIRAD",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Alterações Patrimoniais de Bens Móveis Permanentes (BMP)",
+      "legislation_code": "Ofício 44/AP1/10236",
+      "article_reference": "Projeto REUTILIZAR — diretrizes da DIRAD",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Prestação de Contas Mensal (PCM) e Anexos",
+      "legislation_code": "Módulo 13 - Demonstração da Execução Contábil",
+      "article_reference": "Demonstração da execução contábil",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Prestação de Contas Mensal (PCM) e Anexos",
+      "legislation_code": "Módulo 14 - Controle Interno",
+      "article_reference": "Atribuições do controle interno",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Demonstrativo Geral de Custos (DGC)",
+      "legislation_code": "Módulo 19 - Apropriação de Custos",
+      "article_reference": "Apropriação de custos no SIAFI",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Demonstrativo Geral de Custos (DGC)",
+      "legislation_code": "Apresentação Novo Plano de Contas (dez/2025)",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Rol de Agentes da Administração e Substitutos",
+      "legislation_code": "RADA-e Manual F",
+      "article_reference": "Agentes da administração e delegação de competência",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Contratos Administrativos e Conflito de Interesses",
+      "legislation_code": "Decreto 11.246/2022",
+      "article_reference": "Agente de contratação e fiscal de contrato",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Contratos Administrativos e Conflito de Interesses",
+      "legislation_code": "NSCA 175-1",
+      "article_reference": "SISCONVAER",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Contratos Administrativos e Conflito de Interesses",
+      "legislation_code": "Parecer Referencial 00007/2025/DIAQ/SCGP/CGU/AGU",
+      "article_reference": "Prorrogação de contratos de bens",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Contratos Administrativos e Conflito de Interesses",
+      "legislation_code": "Despacho 00793/2025/COJAER/CGU/AGU",
+      "article_reference": "Modelo de termo aditivo",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Contratos Administrativos e Conflito de Interesses",
+      "legislation_code": "Parecer Referencial 00005/2025/DISEMEX/SCGP/CGU/AGU",
+      "article_reference": "Contratos de serviços de TIC",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Contratos Administrativos e Conflito de Interesses",
+      "legislation_code": "ICA 110-3",
+      "article_reference": "Responsabilização de pessoa jurídica (PAR)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissionamento e Gratificação de Representação (GRAT REP)",
+      "legislation_code": "Portaria GABAER 1636/GC4",
+      "article_reference": "Norma vigente da GRAT REP",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissionamento e Gratificação de Representação (GRAT REP)",
+      "legislation_code": "Portaria GABAER 1636/GC4 - Anexos",
+      "article_reference": "Modelos de OS de designação",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissionamento e Gratificação de Representação (GRAT REP)",
+      "legislation_code": "Ofício 194/GSGO/9041",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissionamento e Gratificação de Representação (GRAT REP)",
+      "legislation_code": "Ofício 223/GSGO/10798",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissionamento e Gratificação de Representação (GRAT REP)",
+      "legislation_code": "Ofício 308/GC4/5484",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissionamento e Gratificação de Representação (GRAT REP)",
+      "legislation_code": "Portaria GABAER 688/GC4",
+      "article_reference": "Norma anterior (substituída pela Portaria 1636/GC4)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissionamento e Gratificação de Representação (GRAT REP)",
+      "legislation_code": "Ofício 284/GC4/5029",
+      "article_reference": "Norma anterior (substituída pela Portaria 1636/GC4)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Comissionamento e Gratificação de Representação (GRAT REP)",
+      "legislation_code": "Parecer 00428/2023/COJAER/CGU/AGU",
+      "article_reference": "Norma anterior (substituída pela Portaria 1636/GC4)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Visita de Inspeção Interna",
+      "legislation_code": "Módulo 14 - Controle Interno",
+      "article_reference": "Atribuições do controle interno",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Integridade, Recebimento de Presentes e Assédio",
+      "legislation_code": "ICA 110-3",
+      "article_reference": "Processo Administrativo de Responsabilização (PAR)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento ao Erário, Convênios e Reinclusão Judicial",
+      "legislation_code": "FAX 3/SCCO/292",
+      "article_reference": "Envio ao CENCIAR",
+      "deadline_rule": "Até 10º dia útil (se houver processo)",
+      "practical_notes": "Controle de Ressarcimento ao Erário enviado pela EAD-RH com cópia à ACI."
+    },
+    {
+      "subject_name": "Ressarcimento ao Erário, Convênios e Reinclusão Judicial",
+      "legislation_code": "Nota 00511/2025/COJAER/CGU/AGU",
+      "article_reference": "Indenização ao erário — pessoal militar",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento ao Erário, Convênios e Reinclusão Judicial",
+      "legislation_code": "Portaria Normativa AGU 090/2023",
+      "article_reference": "Cobrança e ressarcimento de créditos",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento ao Erário, Convênios e Reinclusão Judicial",
+      "legislation_code": "NSCA 35-5",
+      "article_reference": "Inclusão/reinclusão por decisão judicial",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento ao Erário, Convênios e Reinclusão Judicial",
+      "legislation_code": "IC 4/GUARNAE-SJ/2024",
+      "article_reference": "Inclusão/reinclusão por decisão judicial",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento ao Erário, Convênios e Reinclusão Judicial",
+      "legislation_code": "Portaria DCTA 211/GUARNAE-SJ",
+      "article_reference": "Inclusão/reinclusão por decisão judicial",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento ao Erário, Convênios e Reinclusão Judicial",
+      "legislation_code": "Ofício 460/GSGO/18274",
+      "article_reference": "Execução de convênios",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Governança e Gestão de Riscos",
+      "legislation_code": "DCA 16-2",
+      "article_reference": "Diretriz de gestão de riscos",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Governança e Gestão de Riscos",
+      "legislation_code": "TCU - 10 Passos para a Boa Governança",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Governança e Gestão de Riscos",
+      "legislation_code": "TCU - Referencial Básico de Governança",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Governança e Gestão de Riscos",
+      "legislation_code": "RICA 21-99",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Contratação Direta - Desafios Práticos",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Decreto 12.807/2025",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Nota 00043/2025/COJAER/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Ofício 2765/COJAER/4356",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Ofício 289/GSGO/12808",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Ofício 290/GSGO/12809",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Parecer 00012/2025/CNLCA/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Parecer 00017/2024/CNLCA/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "IN SEGES/ME 67/2021",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Decreto 11.246/2022",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Parecer Referencial 00005/2025/DISEMEX/SCGP/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Ofício 32/SDT/12157",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Licitações e Contratações (Lei 14.133/2021)",
+      "legislation_code": "Acórdão TCU 947/2025-Plenário",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Pesquisa de Preços e Memória de Cálculo",
+      "legislation_code": "Manual de Pesquisa de Preços (4ª ed.)",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Pesquisa de Preços e Memória de Cálculo",
+      "legislation_code": "Planilha Pesquisa de Preço",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Pesquisa de Preços e Memória de Cálculo",
+      "legislation_code": "Ofício 14/OASA/1131",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Pesquisa de Preços e Memória de Cálculo",
+      "legislation_code": "Ofício 278/SPAQ/17442",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Sistema de Registro de Preços (ARP)",
+      "legislation_code": "Nota 00103/2025/COJAER/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Sistema de Registro de Preços (ARP)",
+      "legislation_code": "Parecer 00075/2024/DECOR/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Sistema de Registro de Preços (ARP)",
+      "legislation_code": "Parecer 00009/2026/CONUNI/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Sistema de Registro de Preços (ARP)",
+      "legislation_code": "Parecer 00008/2025/GAB/CONUNI/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Sistema de Registro de Preços (ARP)",
+      "legislation_code": "Ofício 292/GSGO/12813",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Plataforma Contrata+Brasil",
+      "legislation_code": "Contrata+Brasil - Contratação de Serviços",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Plataforma Contrata+Brasil",
+      "legislation_code": "Ofício 325/ASORG/4276",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Plataforma Contrata+Brasil",
+      "legislation_code": "Ofício MDA 169/2026/SEAB-MDA",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Plataforma Contrata+Brasil",
+      "legislation_code": "MSG SIAFI 062 - Contrata+Brasil",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Plataforma Contrata+Brasil",
+      "legislation_code": "Orientação 01/SUCONV-1/2025",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Plano de Contratações Anual (PCA/PGC)",
+      "legislation_code": "Ofício 109/SPAQ/1796",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Plano de Contratações Anual (PCA/PGC)",
+      "legislation_code": "Passo a Passo DFD no PGC",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Plano de Contratações Anual (PCA/PGC)",
+      "legislation_code": "Modelo Formulário Cadastramento SIASG",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "MCA 176-1",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Ofício 47/DLC/663",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Ofício 50/SDTC/843",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Orientação CELOG art. 18 Portaria GM-MD 5.175/2021",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Orientação CELOG art. 18 - Anexo A (NCM)",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Orientação CELOG art. 18 - Anexo B",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Orientação CELOG art. 18 - Anexo C (RFB)",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Modelo Justificativa art. 18 (DOCX)",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Modelo Tabela art. 18 (XLSX)",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Ofício 134/SDTC/2186",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Ofício 203/ADCO/8747",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Ofício 34/SMAT/2068",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Ofício 68/SDTC/1867",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Parecer - Contratações diretas no exterior",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Aquisições e Contratações no Exterior",
+      "legislation_code": "Ofício 32/SDT/12157",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "NSCA 175-1",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "RADA-e Manual de Instrumentos de Parceria",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Nota 00007/2025/CNCIC/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Lista de Verificação - Convênios",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Lista de Verificação A - Convênios",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Ofício 460/GSGO/18274",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Parecer 00167/2025/COJAER/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Parecer Referencial 00001/2026/NPD&I/SCGP/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Parecer SEI 508/2025/MF",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Parecer 00004/2024/CNCIC/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Nota 00002/2025/CNCIC/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Nota 00008/2025/CNCIC/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Convênios, Acordos de Cooperação e Parcerias",
+      "legislation_code": "Ofício 203/SCCO/13185",
+      "article_reference": "Acompanhamento trimestral dos convênios",
+      "deadline_rule": "Trimestral (Nov)",
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "Decreto 9.283/2018",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "ICA 80-16",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "NSCA 80-1",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "NSCA 80-16",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "NSCA 80-5",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "Portaria GABAER 479/GC4",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "Projetos IPEV 2027 - Estrutura de Acompanhamento",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "Ofício 3/SPT/18484",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "Portaria Normativa AGU 168",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "Ofício-Circular SEI 12880328",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "Parecer 045/2025/NPD&I/SCGP/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Inovação, PD&I e Transferência de Tecnologia",
+      "legislation_code": "Portaria INPE 1600/2025",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento pelo Uso de Capital Intelectual e Infraestrutura (ICT)",
+      "legislation_code": "Ofício 00837/2025/CJU-SJC/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento pelo Uso de Capital Intelectual e Infraestrutura (ICT)",
+      "legislation_code": "Ofício 2/CGI/14583",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento pelo Uso de Capital Intelectual e Infraestrutura (ICT)",
+      "legislation_code": "Ofício 44/CGI/17630",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ressarcimento pelo Uso de Capital Intelectual e Infraestrutura (ICT)",
+      "legislation_code": "Parecer 00197/2025/NPD&I/SCGP/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Execução Orçamentária, Financeira e Contábil",
+      "legislation_code": "ICA 170-2",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Execução Orçamentária, Financeira e Contábil",
+      "legislation_code": "Módulo 13 - Demonstração da Execução Contábil",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Execução Orçamentária, Financeira e Contábil",
+      "legislation_code": "Módulo 7 - Execução Patrimonial",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Execução Orçamentária, Financeira e Contábil",
+      "legislation_code": "Módulo 3 - Contabilização de Receitas",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Execução Orçamentária, Financeira e Contábil",
+      "legislation_code": "LC 101/2000",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Convenção de Chicago",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Decreto-Lei 1.252/1972",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "IAC 160-1003",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "LC 101/2000",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Minuta NPA IPEV - Uso do Pátio",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Modelo Cessão e Permissão de Uso (art. 81)",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Modelo Permissão de Uso de Bem Público",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Modelo Permissão de Uso do Pátio",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Módulo 3 - Contabilização de Receitas",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "NPA 096-A",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Portaria ANAC 1357/SRE/2014",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Portaria ANAC 2007/SRE/SIA/2014",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Resolução ANAC 216/2012",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Workshop 2013 - Cessão de Uso",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Cessão e Permissão de Uso de Bens Públicos",
+      "legislation_code": "Roteiro Operacional - Bens Imóveis por Terceiros",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auditoria Financeira do Ativo Imobilizado (CGU/e-Aud)",
+      "legislation_code": "Ofício 18/EGI2/4674",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auditoria Financeira do Ativo Imobilizado (CGU/e-Aud)",
+      "legislation_code": "Minuta Relatório Análise Preliminar - Ativo Imobilizado",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auditoria Financeira do Ativo Imobilizado (CGU/e-Aud)",
+      "legislation_code": "e-Aud - Guia de Acesso",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auditoria Financeira do Ativo Imobilizado (CGU/e-Aud)",
+      "legislation_code": "e-Aud - Guia de Monitoramento",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auditoria Financeira do Ativo Imobilizado (CGU/e-Aud)",
+      "legislation_code": "RADA-e Manual D",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "BCA 127/2026",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "Decreto 11.645/2023",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "IC 003/DCTA/2024",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "Lei 13.954/2019",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "Portaria GABAER 1689/GC4",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "Portaria GABAER 518/GC4",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "Nota Técnica 00301/2026/COMAT/SGA/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "ON Ajuda de Custo - Servidor",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "Ofício-Circular 0005/2026/GABSGA/SGA/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Ajuda de Custo e Diárias",
+      "legislation_code": "Decreto 4.307/2002",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "BCA 074/2026",
+      "article_reference": "Pagamento integral (complemento retroativo)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "Cartilha SDPP - Auxílio-Fardamento",
+      "article_reference": "Pagamento integral (complemento retroativo)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "Modelo Requerimento Aux Fardamento (integral)",
+      "article_reference": "Pagamento integral (complemento retroativo)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "Ofício 173/AJUR/1616",
+      "article_reference": "Pagamento integral (complemento retroativo)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "Orientações Aux Fardamento (SEFA)",
+      "article_reference": "Pagamento integral (complemento retroativo)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "Parecer 00623/2025/COJAER/CGU/AGU",
+      "article_reference": "Pagamento integral (complemento retroativo)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "DIEx 2608/APG",
+      "article_reference": "Pagamento cumulativo",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "DIEx 3855-S1.1/D1/CPEx",
+      "article_reference": "Pagamento cumulativo",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "Modelo Requerimento Aux Fardamento (cumulativo)",
+      "article_reference": "Pagamento cumulativo",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "Ofício 258/AJUR/2575",
+      "article_reference": "Pagamento cumulativo",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Auxílio-Fardamento",
+      "legislation_code": "Parecer 00250/2026/CONJUR-EB/CGU/AGU",
+      "article_reference": "Pagamento cumulativo",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "Estudo Preliminar 036/AJUR-DIRAD/2025",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "ICA 160-14",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "ICA 19-35",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "MP 2.215-10/2001",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "Ofício 1373/AJUR-3/18828",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "Ofício 494/AJUR/5405",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "Ofício 555/SSAFP/21903",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "Parecer AJUR ACO (dez/2025)",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "Portaria EMAER 61/3SC1",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "Portaria GABAER 616/GC3",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Adicional de Compensação Orgânica (ACO)",
+      "legislation_code": "Módulo 15 - Adicionais e Gratificações",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Remuneração dos Militares",
+      "legislation_code": "MP 2.215-10/2001",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Remuneração dos Militares",
+      "legislation_code": "Decreto 4.307/2002",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Remuneração dos Militares",
+      "legislation_code": "Lei 13.954/2019",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Remuneração dos Militares",
+      "legislation_code": "Módulo 15 - Adicionais e Gratificações",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Indenização de Cursos e Estágios",
+      "legislation_code": "ICA 12-28",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Indenização de Cursos e Estágios",
+      "legislation_code": "Portaria GM-MD 4.044/2021",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Indenização de Cursos e Estágios",
+      "legislation_code": "Modelo Termo de Ciência CAC",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Indenização de Cursos e Estágios",
+      "legislation_code": "Ofício 111/AJUR/13959",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Indenização de Cursos e Estágios",
+      "legislation_code": "Ofício 66/SUCONT-1/1309",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Indenização de Cursos e Estágios",
+      "legislation_code": "Planilha Custo Aluno-Curso",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "PTTC — Prestação de Tarefa por Tempo Certo",
+      "legislation_code": "Despacho 00240/2025/SUB-POP/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "PTTC — Prestação de Tarefa por Tempo Certo",
+      "legislation_code": "Despacho 00496/2025/GAB/CONUNI/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "PTTC — Prestação de Tarefa por Tempo Certo",
+      "legislation_code": "Despacho 00503/2025/GAB/CONUNI/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "PTTC — Prestação de Tarefa por Tempo Certo",
+      "legislation_code": "Parecer 00047/2025/CONUNI/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Direitos, Licenças e Situações de Pessoal Militar",
+      "legislation_code": "Msg COMGEP 44/1SC2/020626",
+      "article_reference": "LTIP / LACC",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Direitos, Licenças e Situações de Pessoal Militar",
+      "legislation_code": "Parecer 00334/2025/COJAER/CGU/AGU",
+      "article_reference": "União estável",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Direitos, Licenças e Situações de Pessoal Militar",
+      "legislation_code": "Ofício 252/SDPM/12710",
+      "article_reference": "Dependente com TEA",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Direitos, Licenças e Situações de Pessoal Militar",
+      "legislation_code": "Nota 00080/2026/COJAER/CGU/AGU",
+      "article_reference": "Compensação pecuniária (QOCON/QSCON/QCBCON)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Direitos, Licenças e Situações de Pessoal Militar",
+      "legislation_code": "MCA 36-9",
+      "article_reference": "Perfil profissional dos oficiais (PPOA)",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Teses Jurídicas e Jurisprudência (CONJUR/TCU)",
+      "legislation_code": "Despacho 00591/2025/COJAER/CGU/AGU",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Teses Jurídicas e Jurisprudência (CONJUR/TCU)",
+      "legislation_code": "Ofício 1439/COJAER/2231",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Teses Jurídicas e Jurisprudência (CONJUR/TCU)",
+      "legislation_code": "Ofício 235/AJUR/2815",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Teses Jurídicas e Jurisprudência (CONJUR/TCU)",
+      "legislation_code": "Ofício 68/AJUR/9423",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Teses Jurídicas e Jurisprudência (CONJUR/TCU)",
+      "legislation_code": "Quadro de Teses Uniformizadas CONJUR-MD",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    },
+    {
+      "subject_name": "Teses Jurídicas e Jurisprudência (CONJUR/TCU)",
+      "legislation_code": "Acórdão TCU 947/2025-Plenário",
+      "article_reference": "Geral",
+      "deadline_rule": null,
+      "practical_notes": null
+    }
+  ]
+}
