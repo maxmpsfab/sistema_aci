@@ -55,7 +55,7 @@ export default function ConfiguracoesPage() {
     <div className="space-y-5">
       {/* Organização Militar & Código de Convite */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-6">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-6 sm:p-5">
           <div className="flex items-center gap-2 text-[#00277A]">
             <Building2 className="h-5 w-5" />
             <h2 className="text-base font-bold text-slate-800">
@@ -152,7 +152,7 @@ export default function ConfiguracoesPage() {
         </section>
 
         {/* Equipe ACI da OM */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-6">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-6 sm:p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-[#00277A]">
               <Users className="h-5 w-5" />
@@ -208,7 +208,7 @@ export default function ConfiguracoesPage() {
 
       {/* Setores & Feriados */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
           <h3 className="text-sm font-bold text-slate-800">
             Setores da {data.organization.sigla} ({data.sectors.length})
           </h3>
@@ -223,7 +223,7 @@ export default function ConfiguracoesPage() {
               setNewSecSigla("");
               setNewSecNome("");
             }}
-            className="mt-3 flex gap-2"
+            className="mt-3 flex flex-wrap gap-2"
           >
             <input
               type="text"
@@ -239,7 +239,7 @@ export default function ConfiguracoesPage() {
               value={newSecNome}
               onChange={(e) => setNewSecNome(e.target.value)}
               placeholder="Nome do Setor"
-              className="flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
+              className="min-w-0 flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
             />
             <button
               type="submit"
@@ -268,7 +268,7 @@ export default function ConfiguracoesPage() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
           <h3 className="flex items-center gap-2 text-sm font-bold text-slate-800">
             <Calendar className="h-4 w-4 text-[#1867D2]" />
             Feriados para Cálculo de Dias Úteis ({data.holidays.length})
@@ -300,7 +300,7 @@ export default function ConfiguracoesPage() {
               value={newHolName}
               onChange={(e) => setNewHolName(e.target.value)}
               placeholder="Nome do Feriado"
-              className="flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
+              className="min-w-0 flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
             />
             <select
               value={newHolScope}

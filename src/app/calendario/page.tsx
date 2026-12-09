@@ -110,7 +110,7 @@ export default function CalendarioPage() {
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-8">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-8 sm:p-5">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CalendarDays className="h-5 w-5 text-[#1867D2]" />
@@ -147,7 +147,7 @@ export default function CalendarioPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-slate-500">
+        <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-500 sm:gap-1.5">
           {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((d) => (
             <div key={d} className="py-1.5">
               {d}
@@ -155,9 +155,9 @@ export default function CalendarioPage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-7 gap-1.5">
+        <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
           {calendarInfo.daysGrid.map((iso, i) => {
-            if (!iso) return <div key={`empty-${i}`} className="h-24 rounded-lg bg-slate-50/40" />;
+            if (!iso) return <div key={`empty-${i}`} className="h-14 rounded-lg bg-slate-50/40 sm:h-24" />;
             const dayNum = Number(iso.slice(8, 10));
             const dayTasks = calendarInfo.tasksByDay.get(iso) ?? [];
             const holiday = calendarInfo.holidaysByDay.get(iso);
@@ -169,9 +169,19 @@ export default function CalendarioPage() {
               <button
                 key={iso}
                 type="button"
-                onClick={() => setSelectedDay(iso)}
+                onClick={() => {
+                  setSelectedDay(iso);
+                  if (window.innerWidth < 1024) {
+                    window.setTimeout(() => {
+                      document
+                        .getElementById("agenda-do-dia")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }, 50);
+                  }
+                }}
+                aria-label={`${formatDateBR(iso)}${dayTasks.length ? `, ${dayTasks.length} obrigação(ões)` : ""}${holiday ? `, feriado: ${holiday}` : ""}`}
                 className={cn(
-                  "flex h-24 flex-col items-start justify-between rounded-lg border p-2 text-left transition",
+                  "flex h-14 flex-col items-center justify-between rounded-lg border p-1 text-left transition sm:h-24 sm:items-start sm:p-2",
                   isSelected
                     ? "border-[#1867D2] bg-blue-50/70 ring-1 ring-[#1867D2]"
                     : holiday
@@ -179,7 +189,7 @@ export default function CalendarioPage() {
                       : "border-slate-200 bg-white hover:bg-slate-50"
                 )}
               >
-                <div className="flex w-full items-center justify-between">
+                <div className="flex w-full flex-col items-center gap-0.5 sm:flex-row sm:justify-between">
                   <span
                     className={cn(
                       "flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold",
@@ -189,13 +199,22 @@ export default function CalendarioPage() {
                     {dayNum}
                   </span>
                   {dayTasks.length > 0 && (
-                    <span className="rounded-full bg-[#1867D2] px-1.5 py-0.5 text-[10px] font-bold text-white">
-                      {dayTasks.length}
-                    </span>
+                    <>
+                      <span className="hidden rounded-full bg-[#1867D2] px-1.5 py-0.5 text-[10px] font-bold text-white sm:inline">
+                        {dayTasks.length}
+                      </span>
+                      <span className="text-[9px] leading-none font-bold text-[#1867D2] sm:hidden">
+                        {dayTasks.length}
+                      </span>
+                    </>
                   )}
                 </div>
 
-                <div className="w-full space-y-0.5 overflow-hidden">
+                <div className="flex w-full justify-center gap-0.5 sm:hidden" aria-hidden="true">
+                  {holiday && <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />}
+                  {markers.length > 0 && <span className="h-1.5 w-1.5 rounded-full bg-[#00277A]" />}
+                </div>
+                <div className="hidden w-full space-y-0.5 overflow-hidden sm:block">
                   {holiday && (
                     <p className="truncate rounded bg-amber-100 px-1 text-[9px] font-semibold text-amber-800">
                       {holiday}
@@ -217,7 +236,7 @@ export default function CalendarioPage() {
       </section>
 
       {/* Painel lateral do dia selecionado */}
-      <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-4">
+      <aside id="agenda-do-dia" className="scroll-mt-20 rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-4 sm:p-5">
         <h3 className="text-base font-bold text-slate-800">
           Agenda de {formatDateBR(selectedDay)}
         </h3>

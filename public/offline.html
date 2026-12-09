@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00277A">
+<title>SACI — Sem conexão</title>
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F1F4F7;color:#1e293b}
+  .card{max-width:420px;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px 24px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  img{width:72px;height:72px;border-radius:16px}
+  h1{font-size:20px;margin:16px 0 8px;color:#00277A}
+  p{font-size:14px;line-height:1.5;color:#64748b;margin:0 0 20px}
+  button{appearance:none;border:0;border-radius:10px;background:#1867D2;color:#fff;font-weight:600;font-size:15px;padding:12px 20px;min-height:44px;cursor:pointer;width:100%}
+  small{display:block;margin-top:16px;font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="/icons/icon-192.png" alt="SACI">
+    <h1>Você está sem conexão</h1>
+    <p>O SACI precisa de internet para mostrar os dados da sua OM. Por segurança, nenhuma informação fica guardada no aparelho.</p>
+    <button type="button" onclick="location.reload()">Tentar novamente</button>
+    <small>SACI · Assessoria de Controle Interno</small>
+  </main>
+  <script>window.addEventListener("online",function(){location.reload()});</script>
+</body>
+</html>

@@ -49,6 +49,13 @@ const BREADCRUMB_MAP: Record<string, string> = {
   "/configuracoes": "Configurações da OM",
 };
 
+const BOTTOM_NAV: Array<{ label: string; href: string; icon: React.ComponentType<{ className?: string }> }> = [
+  { label: "Início", href: "/", icon: Home },
+  { label: "Tarefas", href: "/tarefas", icon: CheckSquare },
+  { label: "Calendário", href: "/calendario", icon: CalendarDays },
+  { label: "Legislações", href: "/legislacoes", icon: BookOpen },
+];
+
 const PUBLIC_SHELL_HIDDEN = ["/login", "/onboarding"];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -75,11 +82,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         setSearchOpen(false);
         setNotifOpen(false);
         setProfileOpen(false);
+        setMobileOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  // Gaveta do celular: trava a rolagem do fundo enquanto aberta.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
 
   const todayISO = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
@@ -210,8 +228,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-[#F1F4F7]">
       {/* Topbar branca inspirada no COMPRAER */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-xs">
-        <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white px-2 shadow-xs sm:px-4">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={() => {
@@ -222,12 +240,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               }
             }}
             aria-label="Alternar menu lateral"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100"
+            aria-expanded={mobileOpen}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100"
           >
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
             <span className="text-xl font-extrabold tracking-wide text-[#1867D2]">
               SACI
             </span>
@@ -236,7 +255,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               alt="Emblema SACI"
               width={46}
               height={32}
-              className="h-8 w-auto object-contain"
+              className="hidden h-8 w-auto object-contain sm:block"
               priority
             />
             <span className="hidden border-l border-slate-200 pl-2.5 text-xs font-medium text-slate-500 sm:inline">
@@ -246,7 +265,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Busca rápida + Indicadores direita */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Buscar"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 md:hidden"
+          >
+            <Search className="h-5 w-5" />
+          </button>
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -262,12 +289,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {/* OM Pill (igual ao IPEV + prédio da referência) */}
           <div className="relative">
             {!configured && data?.availableOrganizations && data.availableOrganizations.length > 1 ? (
-              <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-                <Building2 className="h-3.5 w-3.5 text-[#00277A]" />
+              <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 sm:px-2.5">
+                <Building2 className="hidden h-3.5 w-3.5 text-[#00277A] min-[400px]:block" />
                 <select
                   aria-label="Trocar Organização Militar (Demonstração)"
                   value={org?.sigla ?? "IPEV"}
                   onChange={(e) => switchDemoOrganization(e.target.value)}
+                  data-compact
                   className="bg-transparent font-semibold text-slate-700 focus:outline-none"
                 >
                   {data.availableOrganizations.map((o) => (
@@ -280,7 +308,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ) : (
               <Link
                 href="/configuracoes"
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:px-3"
                 title={org?.nome ?? "Organização Militar"}
               >
                 <span>{org?.sigla ?? "OM"}</span>
@@ -298,7 +326,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 setProfileOpen(false);
               }}
               aria-label="Alertas de prazos"
-              className="relative flex h-9 w-9 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100"
             >
               <Bell className="h-5 w-5" />
               {urgentTasks.length > 0 && (
@@ -309,7 +337,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl sm:w-96">
+              <div className="fixed inset-x-2 top-[4.25rem] z-50 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-96">
                 <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-4 py-3">
                   <div>
                     <p className="text-xs font-semibold text-slate-800">
@@ -330,7 +358,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     Ver todas
                   </Link>
                 </div>
-                <div className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
+                <div className="max-h-[60dvh] divide-y divide-slate-100 overflow-y-auto sm:max-h-80">
                   {urgentTasks.length === 0 ? (
                     <div className="px-4 py-6 text-center text-xs text-slate-500">
                       Nenhuma obrigação pendente nos próximos 7 dias.
@@ -399,7 +427,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
 
             {profileOpen && (
-              <div className="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+              <div className="fixed right-2 top-[4.25rem] z-50 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl sm:absolute sm:top-auto sm:right-0 sm:mt-2">
                 <div className="border-b border-slate-100 px-4 py-3">
                   <p className="text-xs font-bold text-slate-800">
                     {profile
@@ -422,7 +450,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Link
                     href="/configuracoes"
                     onClick={() => setProfileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
                   >
                     <Settings className="h-4 w-4 text-slate-500" />
                     Configurações & Equipe
@@ -433,7 +461,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       setProfileOpen(false);
                       void signOut();
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-red-600 hover:bg-red-50"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-red-600 hover:bg-red-50"
                   >
                     <LogOut className="h-4 w-4" />
                     {configured ? "Sair da conta" : "Tela de Login"}
@@ -450,7 +478,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Overlay Mobile */}
         {mobileOpen && (
           <div
-            className="fixed inset-0 z-30 bg-slate-900/50 lg:hidden"
+            className="fixed inset-0 top-16 z-30 bg-slate-900/50 backdrop-blur-[1px] lg:hidden"
+            aria-hidden="true"
             onClick={() => setMobileOpen(false)}
           />
         )}
@@ -458,8 +487,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Sidebar #00277A */}
         <aside
           className={cn(
-            "fixed top-16 bottom-0 left-0 z-30 flex flex-col bg-[#00277A] text-white transition-all duration-200 lg:static lg:translate-x-0",
-            collapsed ? "w-[72px]" : "w-64",
+            "fixed top-16 bottom-0 left-0 z-30 flex w-[min(18rem,85vw)] flex-col bg-[#00277A] pb-[env(safe-area-inset-bottom)] text-white shadow-2xl transition-all duration-200 lg:sticky lg:h-[calc(100dvh-4rem)] lg:translate-x-0 lg:pb-0 lg:shadow-none",
+            collapsed ? "lg:w-[72px]" : "lg:w-64",
             mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           )}
         >
@@ -477,7 +506,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   onClick={() => setMobileOpen(false)}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "group flex items-center justify-between rounded-lg px-3 py-2.5 text-[13px] font-medium transition",
+                    "group flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition lg:min-h-0 lg:text-[13px]",
                     active
                       ? "bg-[#84A0F8] text-white shadow-xs"
                       : "text-blue-100/90 hover:bg-white/10 hover:text-white"
@@ -532,14 +561,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="min-w-0 flex-1">
           {/* Banner discreto caso esteja em modo demonstração local */}
           {!configured && (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-200 bg-blue-50/90 px-6 py-2 text-xs text-[#00277A]">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-blue-200 bg-blue-50/90 px-4 py-2 text-xs text-[#00277A] sm:px-6">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#1867D2]" />
                 <span>
-                  <strong>Modo Demonstração Local (Multi-OM):</strong> dados do{" "}
+                  <strong>Modo Demonstração Local (Multi-OM)</strong>
+                  <span className="sm:hidden"> · {org?.sigla}</span>
+                  <span className="hidden sm:inline">: dados do{" "}
                   <strong>{org?.sigla}</strong> carregados localmente. Para conectar ao
                   Supabase (<code className="rounded bg-white px-1 py-0.5 text-[11px]">tgastymzihsiujmykmkc</code>), defina as chaves em{" "}
-                  <code className="rounded bg-white px-1 py-0.5 text-[11px]">.env.local</code> / Vercel.
+                  <code className="rounded bg-white px-1 py-0.5 text-[11px]">.env.local</code> / Vercel.</span>
                 </span>
               </div>
               <Link
@@ -552,11 +583,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
 
           {/* Header da página + Breadcrumb (igual ao image.png) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-6 pt-5 pb-3">
-            <h1 className="text-2xl font-normal tracking-tight text-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
+            <h1 className="text-xl font-normal tracking-tight text-slate-800 sm:text-2xl">
               {pageTitle}
             </h1>
-            <nav aria-label="Breadcrumb" className="text-xs text-slate-400">
+            <nav aria-label="Breadcrumb" className="hidden text-xs text-slate-400 sm:block">
               <Link href="/" className="hover:text-[#1867D2]">
                 Início
               </Link>
@@ -570,7 +601,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Conteúdo */}
-          <div className="px-6 pb-8">
+          <div className="px-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:pb-8">
             {error && (
               <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 <strong>Atenção:</strong> {error}
@@ -591,10 +622,64 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
+      {/* Barra inferior (celular/tablet) */}
+      <nav
+        aria-label="Navegação principal"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgba(15,23,42,0.06)] backdrop-blur lg:hidden"
+      >
+        <ul className="mx-auto grid max-w-lg grid-cols-5">
+          {BOTTOM_NAV.map((item) => {
+            const active =
+              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+            const Icon = item.icon;
+            const badge = item.href === "/tarefas" && urgentTasks.length > 0 ? urgentTasks.length : undefined;
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative flex h-16 flex-col items-center justify-center gap-1 text-[10px] font-semibold transition",
+                    active ? "text-[#1867D2]" : "text-slate-500 active:text-slate-800"
+                  )}
+                >
+                  <span className="relative">
+                    <Icon className="h-[22px] w-[22px]" />
+                    {badge !== undefined && (
+                      <span className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1867D2] px-1 text-[9px] font-bold text-white">
+                        {badge > 99 ? "99+" : badge}
+                      </span>
+                    )}
+                  </span>
+                  {item.label}
+                  {active && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#1867D2]" />}
+                </Link>
+              </li>
+            );
+          })}
+          <li>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Abrir menu completo"
+              aria-expanded={mobileOpen}
+              className={cn(
+                "flex h-16 w-full flex-col items-center justify-center gap-1 text-[10px] font-semibold transition",
+                mobileOpen ? "text-[#1867D2]" : "text-slate-500 active:text-slate-800"
+              )}
+            >
+              {mobileOpen ? <X className="h-[22px] w-[22px]" /> : <Menu className="h-[22px] w-[22px]" />}
+              Menu
+            </button>
+          </li>
+        </ul>
+      </nav>
+
       {/* Modal Busca Global (Ctrl+K) */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 p-4 pt-20 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 p-2 pt-3 backdrop-blur-[2px] sm:p-4 sm:pt-20"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSearchOpen(false);
           }}
@@ -613,12 +698,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="rounded p-1 text-slate-400 hover:bg-slate-100"
+                aria-label="Fechar busca"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
+            <div className="max-h-[70dvh] divide-y divide-slate-100 overflow-y-auto sm:max-h-80">
               {!globalQuery.trim() ? (
                 <div className="p-4 text-xs text-slate-500">
                   Digite um termo para pesquisar em <strong>Assuntos</strong>,{" "}

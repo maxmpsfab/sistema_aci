@@ -567,7 +567,7 @@ export default function TarefasPage() {
 
       {/* TAB 1: Obrigações do Mês */}
       {tab === "obrigações" && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-slate-800">
@@ -623,8 +623,8 @@ export default function TarefasPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs">
+          <div className="sm:overflow-x-auto">
+            <table className="saci-stack w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                   <th className="px-3 py-3">Status</th>
@@ -642,7 +642,7 @@ export default function TarefasPage() {
                   const leg = t.legislation_id ? legMap.get(t.legislation_id) : undefined;
                   return (
                     <tr key={t.period_key ?? t.id} className="hover:bg-slate-50/70">
-                      <td className="px-3 py-3">
+                      <td data-label="Status" className="px-3 py-3">
                         <select
                           aria-label={`Status de ${t.title}`}
                           value={isOverdue && t.status === "pendente" ? "atrasada" : t.status}
@@ -666,7 +666,7 @@ export default function TarefasPage() {
                           <option value="atrasada">Atrasada</option>
                         </select>
                       </td>
-                      <td className="px-3 py-3">
+                      <td data-label="Tarefa" className="px-3 py-3">
                         <p
                           className={cn(
                             "font-semibold text-slate-800",
@@ -681,7 +681,7 @@ export default function TarefasPage() {
                           </p>
                         )}
                       </td>
-                      <td className="px-3 py-3">
+                      <td data-label="Setor / Destino" className="px-3 py-3">
                         <span className="font-semibold text-[#00277A]">
                           {t.sector_sigla ?? "ACI"}
                         </span>
@@ -691,7 +691,7 @@ export default function TarefasPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-3 py-3">
+                      <td data-label="Embasamento" className="px-3 py-3">
                         {leg && (
                           <span className="inline-block rounded bg-blue-50 px-1.5 py-0.5 font-semibold text-[#1867D2]">
                             {leg.code}
@@ -703,10 +703,10 @@ export default function TarefasPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-3 py-3 whitespace-nowrap font-medium text-slate-700">
+                      <td data-label="Vencimento" className="px-3 py-3 whitespace-nowrap font-medium text-slate-700">
                         {formatDateBR(t.due_date)}
                       </td>
-                      <td className="px-3 py-3 text-right whitespace-nowrap">
+                      <td data-label="Ações" className="px-3 py-3 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1">
                           <button
                             type="button"
@@ -792,7 +792,7 @@ export default function TarefasPage() {
             return (
               <section
                 key={grp.key}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+                className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
               >
                 <div className="mb-3 flex items-center justify-between">
                   <div>
@@ -885,7 +885,7 @@ export default function TarefasPage() {
 
       {/* TAB 3: Regras Recorrentes */}
       {tab === "regras" && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
           <h2 className="mb-3 text-base font-bold text-slate-800">
             Regras de Obrigações Recorrentes Cadastradas ({data.taskTemplates.length})
           </h2>
@@ -951,7 +951,7 @@ export default function TarefasPage() {
 
       {/* TAB 4: Despachos com o Diretor (P-ACI-10) */}
       {tab === "despachos" && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
           <div className="mb-4">
             <h2 className="text-base font-bold text-slate-800">
               Despachos de Documentos com o Ordenador de Despesas (P-ACI-10)
@@ -1088,7 +1088,7 @@ export default function TarefasPage() {
 
       {/* TAB 5: Restos a Pagar (P-ACI-15) */}
       {tab === "rap" && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
           <div className="mb-4">
             <h2 className="text-base font-bold text-slate-800">
               Acompanhamento de Restos a Pagar (P-ACI-15)

@@ -266,7 +266,7 @@ export default function ProcessosPage() {
             return (
               <article
                 key={proc.id}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+                className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -369,7 +369,7 @@ export default function ProcessosPage() {
             {filteredPops.map((pop) => (
               <article
                 key={pop.id}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+                className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>

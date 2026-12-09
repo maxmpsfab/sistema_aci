@@ -208,7 +208,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-5">
       {/* Barra de filtros superiores + Boas-vindas rápida */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3.5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs sm:px-5">
         <div>
           <p className="text-sm font-semibold text-slate-800">
             Visão Geral — {data.organization.sigla} ({MONTH_NAMES_PT[currentMonth - 1]} / {currentYear})
@@ -218,12 +218,12 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           <select
             aria-label="Filtrar por setor"
             value={selectedSector}
             onChange={(e) => setSelectedSector(e.target.value)}
-            className="h-9 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 focus:border-[#1867D2] focus:outline-none"
+            className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 focus:border-[#1867D2] focus:outline-none sm:h-9 sm:w-auto"
           >
             <option value="TODOS">Todos os Setores</option>
             {data.sectors.map((s) => (
@@ -362,7 +362,7 @@ export default function DashboardPage() {
       {/* Grade inferior: Fila de Ação Prioritária + Checklist Diário do ACI */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* O que fazer agora */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-7">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-7 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-slate-800">
@@ -447,7 +447,7 @@ export default function DashboardPage() {
         </section>
 
         {/* Checklist Diário P-ACI-01 */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-5 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-slate-800">

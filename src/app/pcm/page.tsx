@@ -140,7 +140,7 @@ export default function PcmPage() {
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             aria-label="Ano da PCM"
             value={year}
@@ -208,12 +208,12 @@ export default function PcmPage() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+          <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs text-slate-500">
                 Clique em qualquer célula mensal para alternar o status (Pendente → Recebido → Conferido → Assinado → OK → N/A). Inclui os 12 meses completos (JAN–DEZ).
               </p>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <select
                   value={destFilter}
                   onChange={(e) => setDestFilter(e.target.value)}
@@ -320,7 +320,7 @@ export default function PcmPage() {
       {/* TAB 2: Planejador da Reunião de PCM (P-ACI-04) */}
       {tab === "reuniao" && (
         <div className="grid gap-5 lg:grid-cols-12">
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-7">
+          <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-7 sm:p-5">
             <h2 className="text-base font-bold text-slate-800">
               Planejamento da Reunião de PCM — {MONTH_NAMES_PT[selectedMonth - 1]} / {year}
             </h2>
@@ -429,7 +429,7 @@ export default function PcmPage() {
           </section>
 
           <section className="space-y-4 lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
               <h3 className="text-sm font-bold text-slate-800">
                 Ordem Obrigatória de Autuação no SILOMS
               </h3>
@@ -466,7 +466,7 @@ export default function PcmPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
               <h3 className="text-sm font-bold text-slate-800">
                 Modelos Rápidos (P-ACI-04)
               </h3>
@@ -513,7 +513,7 @@ export default function PcmPage() {
 
       {/* TAB 3: DGC & AEC-SEFA (P-ACI-03) */}
       {tab === "dgc" && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
           <h2 className="text-base font-bold text-slate-800">
             Demonstrativo Geral de Custos (DGC) — {MONTH_NAMES_PT[selectedMonth - 1]} / {year}
           </h2>
